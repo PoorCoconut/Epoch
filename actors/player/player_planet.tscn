@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cf4knj0k2ihyf"]
+
+[ext_resource type="Script" uid="uid://dcqeuu5s0f3n7" path="res://actors/player/player_planet.gd" id="1_edynt"]
+[ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_ga442"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("1_ga442")
+shader_parameter/pixel_scale = 48.0
+shader_parameter/surface_radius = 0.24999999813732002
+shader_parameter/atmosphere_radius = 0.29999999701972
+shader_parameter/ocean_color = Color(0.30220127, 0.8102389, 0.99999994, 1)
+shader_parameter/land_color = Color(0.913272, 0.89250433, 0, 1)
+shader_parameter/cloud_color = Color(0.95, 0.94, 0.9, 1)
+shader_parameter/atmosphere_color = Color(0.4509804, 0.72156864, 0.8509804, 0.2627451)
+shader_parameter/shadow_tint = Color(0.05828052, 0.036327537, 0.23976818, 1)
+shader_parameter/continent_scale = 5.0
+shader_parameter/land_amount = 0.46999998949456
+shader_parameter/seed = 26.0
+shader_parameter/planet_spin_speed = 0.0
+shader_parameter/cloud_cover = 0.42999999038864
+shader_parameter/cloud_spin_speed = 0.08
+shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
+shader_parameter/shade_steps = 8
+shader_parameter/night_brightness = 0.17999999597673
+shader_parameter/is_sun = false
+
+[node name="PlayerPlanet" type="Area2D" unique_id=641030574]
+script = ExtResource("1_edynt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1457045023]
+material = SubResource("ShaderMaterial_4kxuq")
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0

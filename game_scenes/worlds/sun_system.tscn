@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c8ffh17k8lnky"]
+
+[ext_resource type="Shader" uid="uid://dnwn0ldpqn522" path="res://vfx/shaders/space_background.gdshader" id="1_61ida"]
+[ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="1_whbbs"]
+[ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="2_0d5cq"]
+[ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="2_ubpj4"]
+[ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="3_0d5cq"]
+[ext_resource type="PackedScene" uid="uid://b3fobc4mms4jw" path="res://systems/World Camera Component/world_camera_component.tscn" id="3_61ida"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lokor"]
+noise_type = 3
+frequency = 0.0089
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_abyub"]
+noise = SubResource("FastNoiseLite_lokor")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gkys5"]
+shader = ExtResource("1_61ida")
+shader_parameter/pixel_scale = 360.0
+shader_parameter/stars_on = true
+shader_parameter/stars_flicker = true
+shader_parameter/timeScaleFactor = 0.04
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_abyub")
+shader_parameter/colour_muiltiplier = Color(0.4503752, 0.911878, 0.9999998, 1)
+shader_parameter/colour_muiltiplier2 = Color(0.47128284, 0.32918724, 0.6341113, 1)
+shader_parameter/brightness = 1.2
+shader_parameter/clouds_resolution = 14.8350007046625
+shader_parameter/clouds_intesity = 0.27800001739610003
+shader_parameter/waveyness = 10.0
+shader_parameter/fragmentation = 5.0000002375
+shader_parameter/distortion = 0.9930000471675
+shader_parameter/clouds_alpha = 0.60000001546046
+shader_parameter/movement = 1.85700004303657
+shader_parameter/blur = 1.510000071725
+shader_parameter/blur2 = 0.00999999977648
+shader_parameter/bg_speed = 0.1
+shader_parameter/mid_speed = 0.5
+shader_parameter/fg_speed = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2o4t"]
+shader = ExtResource("2_0d5cq")
+shader_parameter/bg_color = Color(0, 0, 0, 0)
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/bigStarSlow = 2.0
+shader_parameter/mediumStarSlow = 6.0
+shader_parameter/smallStarSlow = 8.0
+shader_parameter/smallStarAmount = 0.002
+shader_parameter/mediumStarAmount = 0.01
+shader_parameter/bigStarAmount = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("3_0d5cq")
+shader_parameter/pixel_scale = 340.0
+shader_parameter/ring_radius_px = 105.0
+shader_parameter/line_thickness_px = 1.0
+shader_parameter/ring_color = Color(0.75, 0.85, 0.95, 0.25)
+shader_parameter/dashed = true
+shader_parameter/dash_count = 48.0
+shader_parameter/rotation_speed = -0.0299995264249997
+shader_parameter/angle_offset = 0.0
+
+[node name="SunSystem" type="Node2D" unique_id=1670358345]
+
+[node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1582884874]
+material = SubResource("ShaderMaterial_gkys5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TwinklingStarsBG" type="ColorRect" parent="." unique_id=2070665653]
+material = SubResource("ShaderMaterial_i2o4t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1332429781]
+material = SubResource("ShaderMaterial_4kxuq")
+offset_left = 140.0
+offset_right = 500.0
+offset_bottom = 360.0
+pivot_offset = Vector2(180, 180)
+
+[node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
+position = Vector2(320, 180)
+
+[node name="PlayerPlanet" parent="." unique_id=641030574 node_paths=PackedStringArray("sun_node") instance=ExtResource("2_ubpj4")]
+position = Vector2(320, 180)
+sun_node = NodePath("../Sun")
+base_orbit_speed = 0.1
+
+[node name="WorldCameraComponent" parent="." unique_id=1725945058 instance=ExtResource("3_61ida")]
+position = Vector2(320, 180)
+anchor_mode = 1
