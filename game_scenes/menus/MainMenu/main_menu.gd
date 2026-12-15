@@ -10,11 +10,75 @@ extends Control
 @onready var slider_s_vol: HSlider = %Slider_SVol
 
 @export_file("*.tscn") var next_level_path : String
+@onready var player_planet: Area2D = $PlayerPlanet
+@onready var buttons: Array[Button] = [
+	$Button_Play,     # Index 0 -> 0.0 rad (Right)
+	$Button_Settings, # Index 1 -> PI * 0.5 (Bottom)
+	$Button_Exit,     # Index 2 -> PI (Left)
+	$Button_Credits   # Index 3 -> PI * 1.5 (Top)
+]
+const BUTTON_ANGLES: Array[float] = [0.0, PI * 0.5, PI, PI * 1.5]
+
+var current_index: int = 0
+var has_engaged_menu: bool = false # False when returning from gameplay so planet orbits freely!
 
 func _ready() -> void:
 	slider_ma_vol.value = SettingsManager.master_vol
 	slider_mu_vol.value = SettingsManager.music_vol
 	slider_s_vol.value = SettingsManager.sfx_vol
+	
+	# Configure focus neighbors manually or disable default grid focus so Left/Right strictly rotates clockwise/CCW
+	for i in range(buttons.size()):
+		buttons[i].focus_mode = Control.FOCUS_NONE
+		buttons[i].mouse_entered.connect(_on_button_hovered.bind(i))
+
+	# Check if returning from a run (e.g., via your GameManager autoload)
+	if GameManager.returning_from_game:
+		has_engaged_menu = false
+		player_planet.release_to_free_orbit() # Planet revolves freely until a key is pressed!
+		_highlight_button(0, false)            # Highlight PLAY visually without locking planet yet
+	else:
+		# Fresh boot: start highlighted on PLAY (0) with planet locked right below it
+		has_engaged_menu = true
+		_highlight_button(0, true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Pressing Right moves clockwise (+1 index: Play -> Settings -> Exit -> Credits)
+	if event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
+		_step_selection(1)
+		get_viewport().set_input_as_handled()
+	# Pressing Left moves counter-clockwise (-1 index: Play -> Credits -> Exit -> Settings)
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
+		_step_selection(-1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("continue"):
+		buttons[current_index].pressed.emit()
+		get_viewport().set_input_as_handled()
+
+func _step_selection(dir: int) -> void:
+	if not has_engaged_menu:
+		# First key press after returning to Main Menu locks the planet onto the current button!
+		has_engaged_menu = true
+		_highlight_button(current_index, true)
+		return
+
+	current_index = posmod(current_index + dir, buttons.size())
+	_highlight_button(current_index, true)
+
+func _on_button_hovered(index: int) -> void:
+	current_index = index
+	has_engaged_menu = true
+	_highlight_button(current_index, true)
+
+func _highlight_button(index: int, move_planet: bool) -> void:
+	# Visual highlight (scale/modulate or custom shader/stylebox)
+	for i in range(buttons.size()):
+		var is_selected := (i == index)
+		buttons[i].modulate = Color(1.2, 1.15, 0.95, 1.0) if is_selected else Color(0.651, 0.651, 0.698, 0.463)
+		buttons[i].scale = Vector2(1.1, 1.1) if is_selected else Vector2.ONE
+
+	if move_planet:
+		player_planet.snap_or_move_to_menu_angle(BUTTON_ANGLES[index], false)
 
 func _on_button_play_pressed() -> void:
 	GameManager.load_next_level(next_level_path)

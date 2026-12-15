@@ -73,7 +73,7 @@ shader_parameter/line_thickness_px = 2.0
 shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.0627451)
 shader_parameter/dashed = true
 shader_parameter/dash_count = 48.0
-shader_parameter/rotation_speed = 0.010000475474999604
+shader_parameter/rotation_speed = 0.0100004754749996
 shader_parameter/angle_offset = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xrcmg"]
@@ -145,6 +145,16 @@ shader_parameter/tooth_count = 48.0
 shader_parameter/tooth_height_px = 7.31
 shader_parameter/rotation_speed = 0.02
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkmlf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1d2w2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rl4ky"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i2mx5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bues4"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqmwn"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 
@@ -172,6 +182,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -320.0
+offset_right = 256.0
+offset_bottom = 344.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -181,6 +195,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -512.0
+offset_top = -512.0
+offset_right = 448.0
+offset_bottom = 536.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -202,6 +220,9 @@ offset_right = 810.0
 offset_bottom = 670.0
 scale = Vector2(1.5, 1.5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=9572413]
+position = Vector2(320, 180)
 
 [node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("4_k3qgb")]
 position = Vector2(320, 180)
@@ -260,7 +281,7 @@ offset_top = 114.0
 offset_bottom = 242.0
 grow_horizontal = 2
 bbcode_enabled = true
-text = "E   P        C   H"
+text = "E  P         C  H"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -269,47 +290,67 @@ vertical_alignment = 1
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 520.0
+offset_left = 463.0
 offset_top = 168.0
-offset_right = 558.0
-offset_bottom = 188.0
+offset_right = 509.0
+offset_bottom = 192.0
 size_flags_horizontal = 8
 size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bkmlf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1d2w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rl4ky")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2mx5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bues4")
 text = "PLAY"
 
 [node name="Button_Settings" type="Button" parent="." unique_id=603873806]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 56.0
-offset_top = 168.0
-offset_right = 124.0
-offset_bottom = 188.0
+offset_left = 276.0
+offset_top = 333.0
+offset_right = 361.0
+offset_bottom = 357.0
 size_flags_horizontal = 0
 size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bkmlf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1d2w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rl4ky")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2mx5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bues4")
 text = "SETTINGS"
 
 [node name="Button_Credits" type="Button" parent="." unique_id=1636824044]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 289.0
-offset_right = 350.0
-offset_bottom = 20.0
+offset_left = 279.0
+offset_right = 354.0
+offset_bottom = 24.0
 size_flags_horizontal = 4
 size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bkmlf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1d2w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rl4ky")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2mx5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bues4")
 text = "CREDITS"
 
 [node name="Button_Exit" type="Button" parent="." unique_id=653641676]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 301.0
-offset_top = 340.0
-offset_right = 339.0
-offset_bottom = 360.0
+offset_left = 128.0
+offset_top = 168.0
+offset_right = 174.0
+offset_bottom = 192.0
 size_flags_horizontal = 4
 size_flags_vertical = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bkmlf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1d2w2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rl4ky")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2mx5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bues4")
 text = "EXIT"
 
 [node name="SettingsContainer" type="MarginContainer" parent="." unique_id=386881365]
@@ -625,9 +666,6 @@ grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "BACK"
-
-[node name="Marker2D" type="Marker2D" parent="." unique_id=9572413]
-position = Vector2(320, 180)
 
 [connection signal="pressed" from="Button_Play" to="." method="_on_button_play_pressed"]
 [connection signal="pressed" from="Button_Settings" to="." method="_on_button_settings_pressed"]

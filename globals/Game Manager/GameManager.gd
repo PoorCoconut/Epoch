@@ -1,6 +1,7 @@
 extends Node
 
 var CURRENT_WORLD_STATE : String = "Nothing"
+var returning_from_game : bool = true
 const SAVE_PATH : String = "user://savegame.json"
 
 func _ready() -> void:
