@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bai7eav4cqfxf"]
+
+[ext_resource type="Script" uid="uid://r18l7cagkk2j" path="res://game_objects/gas giant/gas_giant.gd" id="1_m8mkt"]
+[ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_p8p70"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("1_p8p70")
+shader_parameter/pixel_scale = 48.0
+shader_parameter/surface_radius = 0.44999998807907
+shader_parameter/atmosphere_radius = 0.49999999254932
+shader_parameter/ocean_color = Color(1, 0.49924928, 0.67612267, 1)
+shader_parameter/land_color = Color(1, 0.16862746, 0.21568628, 1)
+shader_parameter/cloud_color = Color(0.9953783, 0.8619691, 1, 1)
+shader_parameter/atmosphere_color = Color(0.91764706, 0.72156864, 0.8509804, 0.4509804)
+shader_parameter/shadow_tint = Color(0.14599109, 0.05260151, 0, 1)
+shader_parameter/continent_scale = 6.0
+shader_parameter/land_amount = 0.48
+shader_parameter/seed = 34.0
+shader_parameter/planet_spin_speed = -1.4999999925493999
+shader_parameter/cloud_cover = 0.5999999865888
+shader_parameter/cloud_spin_speed = -0.29999997466796
+shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
+shader_parameter/shade_steps = 4
+shader_parameter/night_brightness = 0.08
+shader_parameter/is_sun = false
+
+[node name="GasGiant" type="Area2D" unique_id=149265487]
+script = ExtResource("1_m8mkt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1220784518]
+material = SubResource("ShaderMaterial_4kxuq")
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+pivot_offset_ratio = Vector2(0.5, 0.5)

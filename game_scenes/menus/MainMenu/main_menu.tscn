@@ -4,6 +4,13 @@
 [ext_resource type="Shader" uid="uid://dnwn0ldpqn522" path="res://vfx/shaders/space_background.gdshader" id="2_3phpx"]
 [ext_resource type="Script" uid="uid://cxjik30ut0s3y" path="res://systems/Rebind Button Script Module/RebindButton.gd" id="2_c5njb"]
 [ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="3_kcaeb"]
+[ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="4_k3qgb"]
+[ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="5_bkmlf"]
+[ext_resource type="PackedScene" uid="uid://bai7eav4cqfxf" path="res://game_objects/gas giant/gas_giant.tscn" id="6_1d2w2"]
+[ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="7_rl4ky"]
+[ext_resource type="Texture2D" uid="uid://cjh75h5ar2dyc" path="res://game_assets/Gears/2.png" id="8_i2mx5"]
+[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://game_scenes/worlds/gear.gdshader" id="9_bues4"]
+[ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="11_bkmlf"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_b1bdr"]
 noise_type = 3
@@ -47,6 +54,97 @@ shader_parameter/smallStarAmount = 0.002
 shader_parameter/mediumStarAmount = 0.01
 shader_parameter/bigStarAmount = 0.02
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1d2w2"]
+shader = ExtResource("11_bkmlf")
+shader_parameter/pixel_scale = 340.0
+shader_parameter/ring_radius_px = 105.0
+shader_parameter/line_thickness_px = 1.0
+shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.2509804)
+shader_parameter/dashed = true
+shader_parameter/dash_count = 48.0
+shader_parameter/rotation_speed = -0.0299995264249997
+shader_parameter/angle_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rl4ky"]
+shader = ExtResource("11_bkmlf")
+shader_parameter/pixel_scale = 980.0
+shader_parameter/ring_radius_px = 300.0
+shader_parameter/line_thickness_px = 2.0
+shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.0627451)
+shader_parameter/dashed = true
+shader_parameter/dash_count = 48.0
+shader_parameter/rotation_speed = 0.010000475474999604
+shader_parameter/angle_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrcmg"]
+shader = ExtResource("7_rl4ky")
+shader_parameter/pixel_size = 128.0
+
+[sub_resource type="Animation" id="Animation_gkys5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunGear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_i2o4t"]
+resource_name = "SpinGear"
+length = 120.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunGear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60, 120),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_au03i"]
+_data = {
+&"RESET": SubResource("Animation_gkys5"),
+&"SpinGear": SubResource("Animation_i2o4t")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4l38u"]
+shader = ExtResource("9_bues4")
+shader_parameter/pixel_scale = 360.0
+shader_parameter/gear_color = Color(0.55, 0.48, 0.38, 0.22)
+shader_parameter/inner_radius_px = 45.0
+shader_parameter/outer_radius_px = 155.0
+shader_parameter/border_thickness_px = 4.0
+shader_parameter/spoke_count = 12.0
+shader_parameter/spoke_width_px = 0.0
+shader_parameter/tooth_count = 48.0
+shader_parameter/tooth_height_px = 7.31
+shader_parameter/rotation_speed = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xh5m"]
+shader = ExtResource("9_bues4")
+shader_parameter/pixel_scale = 360.0
+shader_parameter/gear_color = Color(0.54901963, 0.47843137, 0.38039216, 0.05882353)
+shader_parameter/inner_radius_px = 45.0
+shader_parameter/outer_radius_px = 155.0
+shader_parameter/border_thickness_px = 4.0
+shader_parameter/spoke_count = 12.0
+shader_parameter/spoke_width_px = 1.5
+shader_parameter/tooth_count = 48.0
+shader_parameter/tooth_height_px = 7.31
+shader_parameter/rotation_speed = 0.02
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqmwn"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 
@@ -86,53 +184,132 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="RotationLine" type="ColorRect" parent="." unique_id=1433466496]
+material = SubResource("ShaderMaterial_1d2w2")
+layout_mode = 0
+offset_left = 140.0
+offset_right = 500.0
+offset_bottom = 360.0
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(180, 180)
+
+[node name="RotationLine2" type="ColorRect" parent="." unique_id=1170222429]
+material = SubResource("ShaderMaterial_rl4ky")
+layout_mode = 0
+offset_left = -170.0
+offset_top = -310.0
+offset_right = 810.0
+offset_bottom = 670.0
+scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("4_k3qgb")]
+position = Vector2(320, 180)
+scale = Vector2(1.5, 1.5)
+
+[node name="PlayerPlanet" parent="." unique_id=641030574 node_paths=PackedStringArray("sun_node") instance=ExtResource("5_bkmlf")]
+position = Vector2(320, 180)
+scale = Vector2(1.5, 1.5)
+sun_node = NodePath("../Sun")
+base_orbit_radius = 168.0
+base_orbit_speed = 0.1
+
+[node name="GasGiant" parent="." unique_id=149265487 node_paths=PackedStringArray("sun_node") instance=ExtResource("6_1d2w2")]
+position = Vector2(320, 180)
+scale = Vector2(1.5, 1.5)
+sun_node = NodePath("../Sun")
+base_orbit_radius = 336.0
+base_orbit_speed = -0.1
+
+[node name="Gears" type="Node2D" parent="." unique_id=1977581491]
+
+[node name="SunGear" type="Sprite2D" parent="Gears" unique_id=1280636004]
+modulate = Color(1, 0.8, 0.5176471, 0.02745098)
+material = SubResource("ShaderMaterial_xrcmg")
+position = Vector2(320, 180)
+scale = Vector2(0.315, 0.315)
+texture = ExtResource("8_i2mx5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Gears" unique_id=1650734235]
+libraries/ = SubResource("AnimationLibrary_au03i")
+autoplay = &"SpinGear"
+
+[node name="Gear" type="ColorRect" parent="Gears" unique_id=1033755410]
+material = SubResource("ShaderMaterial_4l38u")
+offset_left = 248.0
+offset_top = 108.0
+offset_right = 392.0
+offset_bottom = 252.0
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(72, 72)
+
+[node name="Gear2" type="ColorRect" parent="Gears" unique_id=1277338233]
+material = SubResource("ShaderMaterial_4xh5m")
+offset_left = 64.0
+offset_top = -76.0
+offset_right = 576.0
+offset_bottom = 436.0
+scale = Vector2(1.5, 1.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
 [node name="GameTitle" type="RichTextLabel" parent="." unique_id=1318100979]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 128.0
+offset_top = 114.0
+offset_bottom = 242.0
 grow_horizontal = 2
 bbcode_enabled = true
-text = "GAME NAME"
+text = "E   P        C   H"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ButtonContainerSizer" type="MarginContainer" parent="." unique_id=921923850]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 250
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 250
-theme_override_constants/margin_bottom = 10
-
-[node name="ButtonContainer" type="VBoxContainer" parent="ButtonContainerSizer" unique_id=803903837]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="Button_Play" type="Button" parent="ButtonContainerSizer/ButtonContainer" unique_id=988471624]
+[node name="Button_Play" type="Button" parent="." unique_id=988471624]
 unique_name_in_owner = true
-layout_mode = 2
+texture_filter = 1
+layout_mode = 0
+offset_left = 520.0
+offset_top = 168.0
+offset_right = 558.0
+offset_bottom = 188.0
+size_flags_horizontal = 8
+size_flags_vertical = 4
 text = "PLAY"
 
-[node name="Button_Settings" type="Button" parent="ButtonContainerSizer/ButtonContainer" unique_id=603873806]
+[node name="Button_Settings" type="Button" parent="." unique_id=603873806]
 unique_name_in_owner = true
-layout_mode = 2
+texture_filter = 1
+layout_mode = 0
+offset_left = 56.0
+offset_top = 168.0
+offset_right = 124.0
+offset_bottom = 188.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
 text = "SETTINGS"
 
-[node name="Button_Credits" type="Button" parent="ButtonContainerSizer/ButtonContainer" unique_id=1636824044]
+[node name="Button_Credits" type="Button" parent="." unique_id=1636824044]
 unique_name_in_owner = true
-layout_mode = 2
+texture_filter = 1
+layout_mode = 0
+offset_left = 289.0
+offset_right = 350.0
+offset_bottom = 20.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
 text = "CREDITS"
 
-[node name="Button_Exit" type="Button" parent="ButtonContainerSizer/ButtonContainer" unique_id=653641676]
+[node name="Button_Exit" type="Button" parent="." unique_id=653641676]
 unique_name_in_owner = true
-layout_mode = 2
+texture_filter = 1
+layout_mode = 0
+offset_left = 301.0
+offset_top = 340.0
+offset_right = 339.0
+offset_bottom = 360.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
 text = "EXIT"
 
 [node name="SettingsContainer" type="MarginContainer" parent="." unique_id=386881365]
@@ -449,10 +626,13 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "BACK"
 
-[connection signal="pressed" from="ButtonContainerSizer/ButtonContainer/Button_Play" to="." method="_on_button_play_pressed"]
-[connection signal="pressed" from="ButtonContainerSizer/ButtonContainer/Button_Settings" to="." method="_on_button_settings_pressed"]
-[connection signal="pressed" from="ButtonContainerSizer/ButtonContainer/Button_Credits" to="." method="_on_button_credits_pressed"]
-[connection signal="pressed" from="ButtonContainerSizer/ButtonContainer/Button_Exit" to="." method="_on_button_exit_pressed"]
+[node name="Marker2D" type="Marker2D" parent="." unique_id=9572413]
+position = Vector2(320, 180)
+
+[connection signal="pressed" from="Button_Play" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="Button_Settings" to="." method="_on_button_settings_pressed"]
+[connection signal="pressed" from="Button_Credits" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="Button_Exit" to="." method="_on_button_exit_pressed"]
 [connection signal="value_changed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/MasterVolume/Slider_MaVol" to="." method="_on_slider_ma_vol_value_changed"]
 [connection signal="value_changed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/MusicVolume/Slider_MuVol" to="." method="_on_slider_mu_vol_value_changed"]
 [connection signal="value_changed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/SFXVolume/Slider_SVol" to="." method="_on_slider_s_vol_value_changed"]

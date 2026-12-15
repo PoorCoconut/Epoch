@@ -32,13 +32,16 @@ func _ready() -> void:
 	current_orbit_radius = base_orbit_radius
 	_update_orbital_position()
 
+func _process(_delta: float) -> void:
+	$WorldGear.rotation += current_angular_speed * 0.03
+
 func _physics_process(delta: float) -> void:
 	# 1. Determine target orbital speed from 2-button input (Left/Right)
 	var target_speed: float = base_orbit_speed
 	
-	if Input.is_action_pressed("ui_right"):
+	if Input.is_action_pressed("move_right"):
 		target_speed = forward_boost_speed
-	elif Input.is_action_pressed("ui_left"):
+	elif Input.is_action_pressed("move_left"):
 		target_speed = rewind_speed
 	
 	# Smoothly interpolate speed so changing direction feels weighty

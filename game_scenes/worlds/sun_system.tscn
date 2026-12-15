@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://c8ffh17k8lnky"]
 
+[ext_resource type="PackedScene" uid="uid://bkrih4wj555nw" path="res://systems/Pause Menu Component/pause_menu_component.tscn" id="1_1pxw3"]
 [ext_resource type="Shader" uid="uid://dnwn0ldpqn522" path="res://vfx/shaders/space_background.gdshader" id="1_61ida"]
 [ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="1_whbbs"]
 [ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="2_0d5cq"]
 [ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="2_ubpj4"]
 [ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="3_0d5cq"]
 [ext_resource type="PackedScene" uid="uid://b3fobc4mms4jw" path="res://systems/World Camera Component/world_camera_component.tscn" id="3_61ida"]
+[ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="7_1pxw3"]
+[ext_resource type="Texture2D" uid="uid://cjh75h5ar2dyc" path="res://game_assets/Gears/2.png" id="7_lokor"]
+[ext_resource type="PackedScene" uid="uid://bai7eav4cqfxf" path="res://game_objects/gas giant/gas_giant.tscn" id="7_mnwd2"]
+[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://game_scenes/worlds/gear.gdshader" id="9_i2o4t"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lokor"]
 noise_type = 3
@@ -17,7 +22,7 @@ seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gkys5"]
 shader = ExtResource("1_61ida")
-shader_parameter/pixel_scale = 360.0
+shader_parameter/pixel_scale = 480.0
 shader_parameter/stars_on = true
 shader_parameter/stars_flicker = true
 shader_parameter/timeScaleFactor = 0.04
@@ -54,21 +59,106 @@ shader = ExtResource("3_0d5cq")
 shader_parameter/pixel_scale = 340.0
 shader_parameter/ring_radius_px = 105.0
 shader_parameter/line_thickness_px = 1.0
-shader_parameter/ring_color = Color(0.75, 0.85, 0.95, 0.25)
+shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.2509804)
 shader_parameter/dashed = true
 shader_parameter/dash_count = 48.0
 shader_parameter/rotation_speed = -0.0299995264249997
 shader_parameter/angle_offset = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uhgh7"]
+shader = ExtResource("3_0d5cq")
+shader_parameter/pixel_scale = 980.0
+shader_parameter/ring_radius_px = 300.0
+shader_parameter/line_thickness_px = 2.0
+shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.0627451)
+shader_parameter/dashed = true
+shader_parameter/dash_count = 48.0
+shader_parameter/rotation_speed = 0.010000475474999604
+shader_parameter/angle_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1pxw3"]
+shader = ExtResource("7_1pxw3")
+shader_parameter/pixel_size = 128.0
+
+[sub_resource type="Animation" id="Animation_gkys5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunGear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_i2o4t"]
+resource_name = "SpinGear"
+length = 120.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunGear:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60, 120),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1pxw3"]
+_data = {
+&"RESET": SubResource("Animation_gkys5"),
+&"SpinGear": SubResource("Animation_i2o4t")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mti6b"]
+shader = ExtResource("9_i2o4t")
+shader_parameter/pixel_scale = 360.0
+shader_parameter/gear_color = Color(0.55, 0.48, 0.38, 0.22)
+shader_parameter/inner_radius_px = 45.0
+shader_parameter/outer_radius_px = 155.0
+shader_parameter/border_thickness_px = 4.0
+shader_parameter/spoke_count = 12.0
+shader_parameter/spoke_width_px = 0.0
+shader_parameter/tooth_count = 48.0
+shader_parameter/tooth_height_px = 7.31
+shader_parameter/rotation_speed = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mnwd2"]
+shader = ExtResource("9_i2o4t")
+shader_parameter/pixel_scale = 360.0
+shader_parameter/gear_color = Color(0.54901963, 0.47843137, 0.38039216, 0.05882353)
+shader_parameter/inner_radius_px = 45.0
+shader_parameter/outer_radius_px = 155.0
+shader_parameter/border_thickness_px = 4.0
+shader_parameter/spoke_count = 12.0
+shader_parameter/spoke_width_px = 1.5
+shader_parameter/tooth_count = 48.0
+shader_parameter/tooth_height_px = 7.31
+shader_parameter/rotation_speed = 0.02
+
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
+
+[node name="PauseMenuComponent" parent="." unique_id=547681459 instance=ExtResource("1_1pxw3")]
+visible = false
 
 [node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1582884874]
 material = SubResource("ShaderMaterial_gkys5")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 640.0
-offset_bottom = 360.0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 704.0
+offset_bottom = 416.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -77,17 +167,27 @@ material = SubResource("ShaderMaterial_i2o4t")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 640.0
-offset_bottom = 360.0
+offset_left = -64.0
+offset_top = -56.0
+offset_right = 704.0
+offset_bottom = 424.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1332429781]
+[node name="RotationLine" type="ColorRect" parent="." unique_id=1332429781]
 material = SubResource("ShaderMaterial_4kxuq")
 offset_left = 140.0
 offset_right = 500.0
 offset_bottom = 360.0
 pivot_offset = Vector2(180, 180)
+
+[node name="RotationLine2" type="ColorRect" parent="." unique_id=2092805542]
+material = SubResource("ShaderMaterial_uhgh7")
+offset_left = -170.0
+offset_top = -310.0
+offset_right = 810.0
+offset_bottom = 670.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
 position = Vector2(320, 180)
@@ -97,6 +197,41 @@ position = Vector2(320, 180)
 sun_node = NodePath("../Sun")
 base_orbit_speed = 0.1
 
+[node name="GasGiant" parent="." unique_id=149265487 node_paths=PackedStringArray("sun_node") instance=ExtResource("7_mnwd2")]
+position = Vector2(320, 180)
+sun_node = NodePath("../Sun")
+base_orbit_radius = 224.0
+base_orbit_speed = -0.1
+
 [node name="WorldCameraComponent" parent="." unique_id=1725945058 instance=ExtResource("3_61ida")]
 position = Vector2(320, 180)
 anchor_mode = 1
+
+[node name="Gears" type="Node2D" parent="." unique_id=354266948]
+
+[node name="SunGear" type="Sprite2D" parent="Gears" unique_id=1486804852]
+modulate = Color(1, 0.8, 0.5176471, 0.02745098)
+material = SubResource("ShaderMaterial_1pxw3")
+position = Vector2(320, 180)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("7_lokor")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Gears" unique_id=1856200856]
+libraries/ = SubResource("AnimationLibrary_1pxw3")
+autoplay = &"SpinGear"
+
+[node name="Gear" type="ColorRect" parent="Gears" unique_id=94286723]
+material = SubResource("ShaderMaterial_mti6b")
+offset_left = 248.0
+offset_top = 108.0
+offset_right = 392.0
+offset_bottom = 252.0
+pivot_offset = Vector2(72, 72)
+
+[node name="Gear2" type="ColorRect" parent="Gears" unique_id=1898512262]
+material = SubResource("ShaderMaterial_mnwd2")
+offset_left = 64.0
+offset_top = -76.0
+offset_right = 576.0
+offset_bottom = 436.0
+pivot_offset_ratio = Vector2(0.5, 0.5)

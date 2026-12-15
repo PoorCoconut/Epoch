@@ -5,7 +5,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c48qi"]
 shader = ExtResource("1_1yewg")
 shader_parameter/pixel_scale = 64.0
-shader_parameter/surface_radius = 0.24999999813732002
+shader_parameter/surface_radius = 0.24999999813732
 shader_parameter/atmosphere_radius = 0.44999999366692
 shader_parameter/ocean_color = Color(0.9411765, 0.21568628, 0.050980393, 1)
 shader_parameter/land_color = Color(0.9137255, 0.7607843, 0, 1)

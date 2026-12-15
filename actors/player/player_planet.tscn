@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dcqeuu5s0f3n7" path="res://actors/player/player_planet.gd" id="1_edynt"]
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_ga442"]
+[ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="3_pqelj"]
+[ext_resource type="Texture2D" uid="uid://bnlsrjblye1lg" path="res://game_assets/Gears/Gear Small.png" id="4_3tq7s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
 shader = ExtResource("1_ga442")
 shader_parameter/pixel_scale = 48.0
-shader_parameter/surface_radius = 0.24999999813732002
+shader_parameter/surface_radius = 0.24999999813732
 shader_parameter/atmosphere_radius = 0.29999999701972
 shader_parameter/ocean_color = Color(0.30220127, 0.8102389, 0.99999994, 1)
 shader_parameter/land_color = Color(0.913272, 0.89250433, 0, 1)
@@ -24,6 +26,10 @@ shader_parameter/shade_steps = 8
 shader_parameter/night_brightness = 0.17999999597673
 shader_parameter/is_sun = false
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1hfnk"]
+shader = ExtResource("3_pqelj")
+shader_parameter/pixel_size = 128.0
+
 [node name="PlayerPlanet" type="Area2D" unique_id=641030574]
 script = ExtResource("1_edynt")
 
@@ -33,3 +39,10 @@ offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
 offset_bottom = 24.0
+
+[node name="WorldGear" type="Sprite2D" parent="." unique_id=2018370590]
+modulate = Color(1, 0.8, 0.5176471, 0.02745098)
+material = SubResource("ShaderMaterial_1hfnk")
+position = Vector2(3.8146973e-06, 1.8189894e-12)
+scale = Vector2(0.21, 0.21)
+texture = ExtResource("4_3tq7s")
