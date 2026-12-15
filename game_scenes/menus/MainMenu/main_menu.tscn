@@ -39,7 +39,7 @@ shader_parameter/clouds_alpha = 0.60000001546046
 shader_parameter/movement = 1.85700004303657
 shader_parameter/blur = 1.510000071725
 shader_parameter/blur2 = 0.00999999977648
-shader_parameter/bg_speed = 0.1
+shader_parameter/bg_speed = 0.0
 shader_parameter/mid_speed = 0.5
 shader_parameter/fg_speed = 1.0
 
@@ -164,7 +164,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h6sl1")
-next_level_path = "uid://cbh3de4aa1ibn"
+next_level_path = "uid://c8ffh17k8lnky"
 
 [node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1026075488]
 material = SubResource("ShaderMaterial_4kxuq")

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="1_whbbs"]
 [ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="2_0d5cq"]
 [ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="2_ubpj4"]
+[ext_resource type="PackedScene" uid="uid://btbcu7i2ahwq5" path="res://systems/HUD/player_hud.tscn" id="2_uhgh7"]
 [ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="3_0d5cq"]
 [ext_resource type="PackedScene" uid="uid://b3fobc4mms4jw" path="res://systems/World Camera Component/world_camera_component.tscn" id="3_61ida"]
 [ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="7_1pxw3"]
@@ -39,7 +40,7 @@ shader_parameter/clouds_alpha = 0.60000001546046
 shader_parameter/movement = 1.85700004303657
 shader_parameter/blur = 1.510000071725
 shader_parameter/blur2 = 0.00999999977648
-shader_parameter/bg_speed = 0.1
+shader_parameter/bg_speed = 0.0
 shader_parameter/mid_speed = 0.5
 shader_parameter/fg_speed = 1.0
 
@@ -73,7 +74,7 @@ shader_parameter/line_thickness_px = 2.0
 shader_parameter/ring_color = Color(1, 0.8, 0.5176471, 0.0627451)
 shader_parameter/dashed = true
 shader_parameter/dash_count = 48.0
-shader_parameter/rotation_speed = 0.010000475474999604
+shader_parameter/rotation_speed = 0.0100004754749996
 shader_parameter/angle_offset = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1pxw3"]
@@ -149,6 +150,8 @@ shader_parameter/rotation_speed = 0.02
 
 [node name="PauseMenuComponent" parent="." unique_id=547681459 instance=ExtResource("1_1pxw3")]
 visible = false
+
+[node name="PlayerHUD" parent="." unique_id=1878162404 instance=ExtResource("2_uhgh7")]
 
 [node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1582884874]
 material = SubResource("ShaderMaterial_gkys5")
