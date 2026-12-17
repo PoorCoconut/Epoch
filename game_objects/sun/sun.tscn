@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://dwbj6e53cy77u"]
 
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_1yewg"]
+[ext_resource type="Script" uid="uid://dk4pm20hrwra" path="res://game_objects/sun/sun.gd" id="1_c48qi"]
+[ext_resource type="Shader" uid="uid://bwjc0ytgncad7" path="res://vfx/shaders/supernova_remnant.gdshader" id="3_2kfq2"]
+[ext_resource type="PackedScene" uid="uid://bm3ypmhkcb7w6" path="res://systems/GravityPullComponent/gravity_pull_component.tscn" id="4_2w8vw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c48qi"]
 shader = ExtResource("1_1yewg")
-shader_parameter/pixel_scale = 64.0
-shader_parameter/surface_radius = 0.24999999813732
-shader_parameter/atmosphere_radius = 0.44999999366692
+shader_parameter/pixel_scale = 192.0
+shader_parameter/surface_radius = 0.0830000039425
+shader_parameter/atmosphere_radius = 0.15000000037252
 shader_parameter/ocean_color = Color(0.9411765, 0.21568628, 0.050980393, 1)
 shader_parameter/land_color = Color(0.9137255, 0.7607843, 0, 1)
 shader_parameter/cloud_color = Color(0.9490196, 0.654902, 0, 1)
-shader_parameter/atmosphere_color = Color(0.86973965, 0.6352775, 3.85046e-07, 0.2627451)
+shader_parameter/atmosphere_color = Color(0.87058824, 0.63529414, 0, 0.2627451)
 shader_parameter/shadow_tint = Color(0.05828052, 0.036327537, 0.23976818, 1)
 shader_parameter/continent_scale = 5.0
 shader_parameter/land_amount = 0.48999998904752
@@ -23,11 +26,65 @@ shader_parameter/shade_steps = 4
 shader_parameter/night_brightness = 0.08
 shader_parameter/is_sun = true
 
-[node name="Sun" type="Area2D" unique_id=1618826285]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("3_2kfq2")
+shader_parameter/progress = 0.0
+shader_parameter/pixel_scale = 640.0
+shader_parameter/seed = 21.246001009185
+shader_parameter/sway_speed = 0.20000000624012
+shader_parameter/sway_strength = 0.050000002375
+shader_parameter/wave_noise_scale = 10.8550004681125
+shader_parameter/time_offset = 27.53600130796
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=104765609]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2kfq2"]
+shader = ExtResource("3_2kfq2")
+shader_parameter/progress = 0.0
+shader_parameter/pixel_scale = 640.0
+shader_parameter/seed = 50.234002386115
+shader_parameter/sway_speed = 0.10000000149012
+shader_parameter/sway_strength = 0.025
+shader_parameter/wave_noise_scale = 7.0
+shader_parameter/time_offset = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 5.0990195
+
+[node name="Sun" type="Area2D" unique_id=1618826285 groups=["sun"]]
+script = ExtResource("1_c48qi")
+collapse_duration = 3.0
+supernova_duration = 20.0
+nova_ocean = Color(0.8980392, 0, 0.050980393, 1)
+nova_land = Color(0.9137255, 0.21568628, 0, 1)
+nova_cloud = Color(0.9490196, 0.40392157, 0, 1)
+nova_atmosphere = Color(0.87058824, 0.23529412, 0, 0.2627451)
+
+[node name="SunSprite" type="ColorRect" parent="." unique_id=104765609]
 material = SubResource("ShaderMaterial_c48qi")
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
+offset_left = -96.0
+offset_top = -96.0
+offset_right = 96.0
+offset_bottom = 96.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Nova1" type="ColorRect" parent="." unique_id=2031328558]
+material = SubResource("ShaderMaterial_4kxuq")
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Nova2" type="ColorRect" parent="." unique_id=1229971246]
+material = SubResource("ShaderMaterial_2kfq2")
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="GravityPullComponent" parent="." unique_id=1735306173 instance=ExtResource("4_2w8vw")]
+strength = 1800000.0
+min_distance = 32.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=854027418]
+shape = SubResource("CircleShape2D_4kxuq")

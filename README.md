@@ -1,2 +1,6 @@
-# Cocos Game Template
-A GODOT Game template that has many of the boilerplate components many games share. This will help speed up production by letting developers actually make the game rather than setting it up first. This template is for 2D games!
+Credits:
+	
+	2D Black Hole by Dan - https://godotshaders.com/shader/2d-black-hole/
+	Deep Space Shader by Xeraesh - https://godotshaders.com/shader/deep-space-shader/
+	Space Background Parallax by Bruno Dalagnol - https://godotshaders.com/shader/space-background-parallax/
+	Easy Pixel Planet by Calculated Moves Studios - https://godotshaders.com/shader/easy-pixel-planet/

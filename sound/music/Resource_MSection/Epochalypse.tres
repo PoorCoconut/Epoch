@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MusicTrack" format=3 uid="uid://cwebcsddhjiu4"]
+
+[ext_resource type="Script" uid="uid://bdcwp8dgrn5sg" path="res://systems/Custom Music Track Resource/music_cue.gd" id="1_odw2n"]
+[ext_resource type="Resource" uid="uid://3sqody2wdrgb" path="res://sound/music/Resource_MCue/Intro.tres" id="2_08yy5"]
+[ext_resource type="Resource" uid="uid://dy4v81r1nkcbh" path="res://sound/music/Resource_MCue/Credits.tres" id="2_verwm"]
+[ext_resource type="Script" uid="uid://ok7aycfrhu2f" path="res://systems/Custom Music Track Resource/MusicTrack.gd" id="3_08yy5"]
+[ext_resource type="Script" uid="uid://bpm6vroc8prtv" path="res://systems/Custom Music Track Resource/music_section.gd" id="4_1aivh"]
+[ext_resource type="Resource" uid="uid://cqxqeh6nt0g5t" path="res://sound/music/Resource_MCue/Settings.tres" id="4_f8l3k"]
+[ext_resource type="Resource" uid="uid://c0mxwsilq2ix3" path="res://sound/music/Resource_MCue/Normal.tres" id="5_1aivh"]
+[ext_resource type="Resource" uid="uid://tdflvi28yhua" path="res://sound/music/Resource_MSection/Base.tres" id="5_f8l3k"]
+[ext_resource type="Resource" uid="uid://by2bir3axgcyv" path="res://sound/music/Resource_MCue/Pads.tres" id="6_f8l3k"]
+[ext_resource type="Resource" uid="uid://df3u5b4etlipy" path="res://sound/music/Resource_MSection/Drums.tres" id="6_qsygv"]
+[ext_resource type="Resource" uid="uid://dhd8tjj72wg26" path="res://sound/music/Resource_MSection/Fx.tres" id="7_etvwo"]
+[ext_resource type="Resource" uid="uid://7fv1vg5hmd7w" path="res://sound/music/Resource_MSection/Pads.tres" id="8_oq2tg"]
+[ext_resource type="Resource" uid="uid://b5kkpnm7og8v8" path="res://sound/music/Resource_MSection/Vocals.tres" id="9_ak2qh"]
+
+[resource]
+script = ExtResource("3_08yy5")
+track_name = "Epochalypse"
+sections = Array[ExtResource("4_1aivh")]([ExtResource("5_f8l3k"), ExtResource("6_qsygv"), ExtResource("7_etvwo"), ExtResource("8_oq2tg"), ExtResource("9_ak2qh")])
+cues = Array[ExtResource("1_odw2n")]([ExtResource("2_08yy5"), ExtResource("2_verwm"), ExtResource("4_f8l3k"), ExtResource("5_1aivh"), ExtResource("6_f8l3k")])
+metadata/_custom_type_script = "uid://ok7aycfrhu2f"

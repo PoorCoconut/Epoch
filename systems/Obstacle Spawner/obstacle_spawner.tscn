@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c2k4x4lh15vpw"]
+
+[ext_resource type="Script" uid="uid://d2ep10fg8tm6g" path="res://systems/Obstacle Spawner/obstacle_spawner.gd" id="1_frqxv"]
+
+[node name="ObstacleSpawner" type="Node" unique_id=701393502]
+script = ExtResource("1_frqxv")

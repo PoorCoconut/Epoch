@@ -1,11 +1,13 @@
 extends Resource
 class_name MusicTrack
 
-##The name of the track
+## The name of the track
 @export var track_name: String = "New Track"
 
-## This array holds the layers (stems).  Index 0 is the base layer. Index 1 is the next layer up, etc.
-@export var stems: Array[AudioStream] = []
+## Base, Drums, Fx, Pads, Vocals... (32 stems max across all sections)
+@export var sections: Array[MusicSection] = []
 
-## Optional: Useful if you want the tracks to sync perfectly when crossfading
+## Presets of which layers should be playing
+@export var cues: Array[MusicCue] = []
+
 @export var bpm: int = 120

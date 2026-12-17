@@ -53,6 +53,8 @@ folder_colors={
 [global_group]
 
 player=""
+gravity_sources=""
+sun=""
 
 [gui]
 

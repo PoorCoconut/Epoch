@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bm3ypmhkcb7w6"]
+
+[ext_resource type="Script" uid="uid://cyq6tb1i2pgg8" path="res://systems/GravityPullComponent/gravity_pull_component.gd" id="1_j5vn0"]
+
+[node name="GravityPullComponent" type="Node" unique_id=1735306173 groups=["gravity_sources"]]
+script = ExtResource("1_j5vn0")

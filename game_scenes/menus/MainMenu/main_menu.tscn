@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://camlgx74mlna4"]
 
 [ext_resource type="Script" uid="uid://b6rwu6r4il3so" path="res://game_scenes/menus/MainMenu/main_menu.gd" id="1_h6sl1"]
+[ext_resource type="PackedScene" uid="uid://b3fobc4mms4jw" path="res://systems/World Camera Component/world_camera_component.tscn" id="2_1d2w2"]
 [ext_resource type="Shader" uid="uid://dnwn0ldpqn522" path="res://vfx/shaders/space_background.gdshader" id="2_3phpx"]
 [ext_resource type="Script" uid="uid://cxjik30ut0s3y" path="res://systems/Rebind Button Script Module/RebindButton.gd" id="2_c5njb"]
-[ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="3_kcaeb"]
+[ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/shaders/space_black.gdshader" id="3_kcaeb"]
 [ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="4_k3qgb"]
 [ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="5_bkmlf"]
 [ext_resource type="PackedScene" uid="uid://bai7eav4cqfxf" path="res://game_objects/gas giant/gas_giant.tscn" id="6_1d2w2"]
 [ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="7_rl4ky"]
 [ext_resource type="Texture2D" uid="uid://cjh75h5ar2dyc" path="res://game_assets/Gears/2.png" id="8_i2mx5"]
-[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://game_scenes/worlds/gear.gdshader" id="9_bues4"]
+[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://vfx/shaders/gear.gdshader" id="9_bues4"]
+[ext_resource type="FontFile" uid="uid://c04fr80kjt7bl" path="res://game_assets/fonts/visitor-brk/visitor1.ttf" id="9_rl4ky"]
 [ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="11_bkmlf"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_b1bdr"]
@@ -176,20 +178,26 @@ grow_vertical = 2
 script = ExtResource("1_h6sl1")
 next_level_path = "uid://c8ffh17k8lnky"
 
+[node name="WorldCameraComponent" parent="." unique_id=1725945058 node_paths=PackedStringArray("target") instance=ExtResource("2_1d2w2")]
+position = Vector2(320, 180)
+target = NodePath("../GasGiant")
+
 [node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1026075488]
+z_index = -1
 material = SubResource("ShaderMaterial_4kxuq")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -256.0
-offset_top = -320.0
-offset_right = 256.0
-offset_bottom = 344.0
+offset_left = -512.0
+offset_top = -512.0
+offset_right = 512.0
+offset_bottom = 536.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TwinklingStarsBG" type="ColorRect" parent="." unique_id=37385639]
+z_index = -1
 material = SubResource("ShaderMaterial_mti6b")
 layout_mode = 1
 anchors_preset = 15
@@ -232,6 +240,7 @@ scale = Vector2(1.5, 1.5)
 position = Vector2(320, 180)
 scale = Vector2(1.5, 1.5)
 sun_node = NodePath("../Sun")
+is_in_menu = true
 base_orbit_radius = 168.0
 base_orbit_speed = 0.1
 
@@ -241,6 +250,34 @@ scale = Vector2(1.5, 1.5)
 sun_node = NodePath("../Sun")
 base_orbit_radius = 336.0
 base_orbit_speed = -0.1
+
+[node name="GameDev" type="Label" parent="GasGiant" unique_id=800014950]
+modulate = Color(1, 1, 1, 0)
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 60.0
+offset_bottom = -37.0
+theme_override_fonts/font = ExtResource("9_rl4ky")
+theme_override_font_sizes/font_size = 10
+text = "Game Made by
+Crafty coco"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShaderCredits" type="Label" parent="GasGiant" unique_id=1543790794]
+modulate = Color(1, 1, 1, 0)
+offset_left = -210.0
+offset_top = 30.0
+offset_right = 209.0
+offset_bottom = 103.0
+theme_override_fonts/font = ExtResource("9_rl4ky")
+theme_override_font_sizes/font_size = 10
+text = "2D Black Hole by Dan
+Deep Space Shader by Xeraesh
+Space Background Parallax by Bruno Dalagnol
+Easy Pixel Planet by Calculated Moves Studios"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Gears" type="Node2D" parent="." unique_id=1977581491]
 
@@ -257,12 +294,12 @@ autoplay = &"SpinGear"
 
 [node name="Gear" type="ColorRect" parent="Gears" unique_id=1033755410]
 material = SubResource("ShaderMaterial_4l38u")
-offset_left = 248.0
-offset_top = 108.0
-offset_right = 392.0
-offset_bottom = 252.0
+offset_left = 251.0
+offset_top = 111.0
+offset_right = 389.0
+offset_bottom = 249.0
 scale = Vector2(1.5, 1.5)
-pivot_offset = Vector2(72, 72)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Gear2" type="ColorRect" parent="Gears" unique_id=1277338233]
 material = SubResource("ShaderMaterial_4xh5m")
@@ -362,6 +399,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 0
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 25

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MusicSection" format=3 uid="uid://7fv1vg5hmd7w"]
+
+[ext_resource type="Script" uid="uid://bpm6vroc8prtv" path="res://systems/Custom Music Track Resource/music_section.gd" id="1_eqa4j"]
+[ext_resource type="AudioStream" uid="uid://p8jti6n25ut5" path="res://sound/music/Epochalypse/Supersaw.ogg" id="2_esec7"]
+[ext_resource type="AudioStream" uid="uid://romakt4vmacb" path="res://sound/music/Epochalypse/Sync.ogg" id="3_fmi32"]
+
+[resource]
+script = ExtResource("1_eqa4j")
+section_name = "Pads"
+stems = Array[AudioStream]([ExtResource("2_esec7"), ExtResource("3_fmi32")])

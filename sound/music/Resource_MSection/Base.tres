@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MusicSection" format=3 uid="uid://tdflvi28yhua"]
+
+[ext_resource type="Script" uid="uid://bpm6vroc8prtv" path="res://systems/Custom Music Track Resource/music_section.gd" id="1_0gih6"]
+[ext_resource type="AudioStream" uid="uid://cqve1xhwt3gln" path="res://sound/music/Epochalypse/Melody_Bass.ogg" id="2_ff362"]
+[ext_resource type="AudioStream" uid="uid://db60wtohh8mxt" path="res://sound/music/Epochalypse/Melody_Body.ogg" id="3_3fg3u"]
+
+[resource]
+script = ExtResource("1_0gih6")
+section_name = "Base"
+stems = Array[AudioStream]([ExtResource("2_ff362"), ExtResource("3_3fg3u")])

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dcrpwxhctvf3c"]
+
+[ext_resource type="Script" uid="uid://dk82hh75okppd" path="res://game_objects/obstacles/death laser/death_laser.gd" id="1_lts6l"]
+
+[node name="DeathLaser" type="Node2D" unique_id=357127071]
+script = ExtResource("1_lts6l")

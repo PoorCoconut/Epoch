@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MusicCue" format=3 uid="uid://dy4v81r1nkcbh"]
+
+[ext_resource type="Script" uid="uid://bdcwp8dgrn5sg" path="res://systems/Custom Music Track Resource/music_cue.gd" id="1_gfp8i"]
+
+[resource]
+script = ExtResource("1_gfp8i")
+cue_name = "Credits"
+layers = ["Base", "Tick", "Vocals"]

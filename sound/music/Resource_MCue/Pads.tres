@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MusicCue" format=3 uid="uid://by2bir3axgcyv"]
+
+[ext_resource type="Script" uid="uid://bdcwp8dgrn5sg" path="res://systems/Custom Music Track Resource/music_cue.gd" id="1_76hsq"]
+
+[resource]
+script = ExtResource("1_76hsq")
+cue_name = "Pads"
+layers = ["Pads"]
+metadata/_custom_type_script = "uid://bdcwp8dgrn5sg"

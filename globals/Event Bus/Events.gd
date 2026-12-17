@@ -4,3 +4,4 @@ extends Node
 
 
 signal player_hp_updated(current_hp, max_hp)
+signal sun_stage_changed(stage: String, duration: float)

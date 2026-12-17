@@ -4,8 +4,8 @@ render_mode unshaded;
 // 1. PIXEL GRID & SIZE
 // Match this to your ColorRect size! (e.g., 48.0 or 64.0)
 uniform float pixel_scale : hint_range(8.0, 256.0, 1.0) = 48.0;
-uniform float surface_radius : hint_range(0.1, 0.45, 0.01) = 0.36;
-uniform float atmosphere_radius : hint_range(0.1, 0.5, 0.01) = 0.44;
+uniform float surface_radius : hint_range(0.0, 0.5) = 0.36;
+uniform float atmosphere_radius : hint_range(0.0, 0.5) = 0.44;
 
 // 2. YOUR COLORS (Interchangeable directly in the Inspector!)
 uniform vec4 ocean_color : source_color = vec4(0.18, 0.36, 0.48, 1.0);

@@ -1,5 +1,9 @@
 extends Control
 
+enum MenuState { MAIN, SETTINGS, CREDITS, TRANSITIONING }
+var state: MenuState = MenuState.MAIN
+var active_tween: Tween
+
 @onready var button_play: Button = %Button_Play
 @onready var button_settings: Button = %Button_Settings
 @onready var button_credits: Button = %Button_Credits
@@ -9,7 +13,7 @@ extends Control
 @onready var slider_mu_vol: HSlider = %Slider_MuVol
 @onready var slider_s_vol: HSlider = %Slider_SVol
 
-@export_file("*.tscn") var next_level_path : String
+@export_file("*.tscn") var next_level_path: String
 @onready var player_planet: Area2D = $PlayerPlanet
 @onready var buttons: Array[Button] = [
 	$Button_Play,     # Index 0 -> 0.0 rad (Right)
@@ -19,46 +23,64 @@ extends Control
 ]
 const BUTTON_ANGLES: Array[float] = [0.0, PI * 0.5, PI, PI * 1.5]
 
-var current_index: int = 0
-var has_engaged_menu: bool = false # False when returning from gameplay so planet orbits freely!
+var current_index: int = -1
+var has_engaged_menu: bool = false
+
+@onready var wcc: WorldCameraComponent = $WorldCameraComponent
 
 func _ready() -> void:
+	MusicManager.change_music("Epochalypse", "Intro")
+	
+	# Initialize camera and credits alpha cleanly
+	wcc.target = $Sun
+	wcc.position_smoothing_enabled = false
+	$GasGiant/GameDev.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	$GasGiant/ShaderCredits.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	
 	slider_ma_vol.value = SettingsManager.master_vol
 	slider_mu_vol.value = SettingsManager.music_vol
 	slider_s_vol.value = SettingsManager.sfx_vol
 	
-	# Configure focus neighbors manually or disable default grid focus so Left/Right strictly rotates clockwise/CCW
+	# Disable default grid focus so Left/Right strictly rotates clockwise/CCW
+	get_viewport().gui_release_focus()
 	for i in range(buttons.size()):
 		buttons[i].focus_mode = Control.FOCUS_NONE
 		buttons[i].mouse_entered.connect(_on_button_hovered.bind(i))
 
-	# Check if returning from a run (e.g., via your GameManager autoload)
-	if GameManager.returning_from_game:
-		has_engaged_menu = false
-		player_planet.release_to_free_orbit() # Planet revolves freely until a key is pressed!
-		_highlight_button(0, false)            # Highlight PLAY visually without locking planet yet
-	else:
-		# Fresh boot: start highlighted on PLAY (0) with planet locked right below it
-		has_engaged_menu = true
-		_highlight_button(0, true)
+	# Always enter with nothing highlighted and the planet orbiting freely
+	state = MenuState.MAIN
+	has_engaged_menu = false
+	current_index = -1
+	_clear_all_highlights()
+	_set_main_buttons_interactive(true)
+	player_planet.release_to_free_orbit()
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Pressing Right moves clockwise (+1 index: Play -> Settings -> Exit -> Credits)
-	if event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
+	# Block all orbital menu navigation while transitioning or inside Settings/Credits
+	if state != MenuState.MAIN:
+		if event.is_action_pressed("ui_cancel"):
+			if state == MenuState.CREDITS:
+				_return_from_credits()
+				get_viewport().set_input_as_handled()
+			elif state == MenuState.SETTINGS:
+				_on_back_button_pressed()
+				get_viewport().set_input_as_handled()
+		return
+
+	if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
 		_step_selection(1)
 		get_viewport().set_input_as_handled()
-	# Pressing Left moves counter-clockwise (-1 index: Play -> Credits -> Exit -> Settings)
-	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
+	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
 		_step_selection(-1)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("continue"):
+	elif event.is_action_pressed("ui_accept") and has_engaged_menu and current_index != -1:
 		buttons[current_index].pressed.emit()
 		get_viewport().set_input_as_handled()
 
 func _step_selection(dir: int) -> void:
-	if not has_engaged_menu:
-		# First key press after returning to Main Menu locks the planet onto the current button!
+	if not has_engaged_menu or current_index == -1:
 		has_engaged_menu = true
+		current_index = 0
 		_highlight_button(current_index, true)
 		return
 
@@ -66,12 +88,13 @@ func _step_selection(dir: int) -> void:
 	_highlight_button(current_index, true)
 
 func _on_button_hovered(index: int) -> void:
-	current_index = index
+	if state != MenuState.MAIN:
+		return
 	has_engaged_menu = true
+	current_index = index
 	_highlight_button(current_index, true)
 
 func _highlight_button(index: int, move_planet: bool) -> void:
-	# Visual highlight (scale/modulate or custom shader/stylebox)
 	for i in range(buttons.size()):
 		var is_selected := (i == index)
 		buttons[i].modulate = Color(1.2, 1.15, 0.95, 1.0) if is_selected else Color(0.651, 0.651, 0.698, 0.463)
@@ -80,28 +103,124 @@ func _highlight_button(index: int, move_planet: bool) -> void:
 	if move_planet:
 		player_planet.snap_or_move_to_menu_angle(BUTTON_ANGLES[index], false)
 
+func _clear_all_highlights() -> void:
+	current_index = -1
+	for btn in buttons:
+		btn.modulate = Color(0.65, 0.65, 0.7, 0.85)
+		btn.scale = Vector2.ONE
+
+func _set_main_buttons_interactive(enabled: bool) -> void:
+	var filter := Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+	for btn in buttons:
+		btn.mouse_filter = filter
+
+# --- Button Callbacks ---
+
 func _on_button_play_pressed() -> void:
+	if state != MenuState.MAIN:
+		return
+	state = MenuState.TRANSITIONING
+	_set_main_buttons_interactive(false)
+	
+	if active_tween and active_tween.is_valid():
+		active_tween.kill()
+		
+	wcc.position_smoothing_enabled = false
+	wcc.target = $Sun
 	GameManager.load_next_level(next_level_path)
 
 func _on_button_settings_pressed() -> void:
+	MusicManager.change_music("Epochalypse", "Settings")
+	if state != MenuState.MAIN:
+		return
+	state = MenuState.SETTINGS
+	_set_main_buttons_interactive(false)
 	%SettingsContainer.show()
+	slider_ma_vol.grab_focus()
 
 func _on_button_credits_pressed() -> void:
-	pass
+	MusicManager.change_music("Epochalypse", "Credits")
+	# Allow clicking the Credits button again while in Credits to go back
+	if state == MenuState.CREDITS:
+		_return_from_credits()
+		return
+	if state != MenuState.MAIN:
+		return
+
+	state = MenuState.TRANSITIONING
+	_set_main_buttons_interactive(false)
+
+	if active_tween and active_tween.is_valid():
+		active_tween.kill()
+
+	wcc.target = $GasGiant
+	wcc.position_smoothing_enabled = true
+
+	# Parallel tween handles the 1.5s pan wait + label fade-in simultaneously without blocking awaits
+	active_tween = create_tween().set_parallel(true)
+	active_tween.tween_interval(1.5)
+	active_tween.tween_property($GasGiant/GameDev, "modulate:a", 1.0, 0.5).set_delay(0.4)
+	active_tween.tween_property($GasGiant/ShaderCredits, "modulate:a", 1.0, 0.5).set_delay(0.4)
+
+	active_tween.chain().tween_callback(func() -> void:
+		wcc.position_smoothing_enabled = false
+		state = MenuState.CREDITS
+		button_credits.mouse_filter = Control.MOUSE_FILTER_STOP # Re-enable if reused as Back button
+	)
+
+func _return_from_credits() -> void:
+	if state != MenuState.CREDITS:
+		return
+
+	state = MenuState.TRANSITIONING
+	_set_main_buttons_interactive(false)
+
+	if active_tween and active_tween.is_valid():
+		active_tween.kill()
+
+	wcc.target = $Sun
+	wcc.position_smoothing_enabled = true
+
+	active_tween = create_tween().set_parallel(true)
+	active_tween.tween_property($GasGiant/GameDev, "modulate:a", 0.0, 0.3)
+	active_tween.tween_property($GasGiant/ShaderCredits, "modulate:a", 0.0, 0.3)
+	active_tween.tween_interval(1.5)
+
+	active_tween.chain().tween_callback(func() -> void:
+		wcc.position_smoothing_enabled = false
+		state = MenuState.MAIN
+		_set_main_buttons_interactive(true)
+	)
+	
+	MusicManager.change_music("Epochalypse", "Intro")
 
 func _on_button_exit_pressed() -> void:
+	if state != MenuState.MAIN:
+		return
 	get_tree().quit()
 
 func _on_back_button_pressed() -> void:
+	if state == MenuState.CREDITS:
+		_return_from_credits()
+		return
+	if state != MenuState.SETTINGS:
+		return
+	MusicManager.change_music("Epochalypse", "Intro")
 	%SettingsContainer.hide()
 	%WarningLabel.hide()
 	%NukeButton.hide()
 	%ResetButton.show()
+	
+	get_viewport().gui_release_focus()
+	state = MenuState.MAIN
+	_set_main_buttons_interactive(true)
 
 func _on_reset_button_pressed() -> void:
 	%WarningLabel.show()
 	%NukeButton.show()
 	%ResetButton.hide()
+	
+	%NukeButton.grab_focus()
 
 func _on_slider_ma_vol_value_changed(value: float) -> void:
 	SettingsManager.master_vol = value

@@ -2,51 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dax15qxwg4uwj" path="res://systems/HUD/player_hud.gd" id="1_cadqa"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cadqa"]
-bg_color = Color(0, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_cadqa"]
+offsets = PackedFloat32Array(0.8854167, 0.8888889, 0.9930556, 0.9965278)
+colors = PackedColorArray(0.54901963, 0.47843137, 0.38039216, 0, 0.54901963, 0.47843137, 0.38039216, 0.39215687, 0.54901963, 0.47843137, 0.38039216, 0.39215687, 0.54901963, 0.47843137, 0.38039216, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhs8c"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0keh"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2gw1j"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 0)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rhs8c"]
+gradient = SubResource("Gradient_cadqa")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=1878162404]
 script = ExtResource("1_cadqa")
 
-[node name="BarContainer" type="Node2D" parent="." unique_id=1156197549]
-
-[node name="WhiteBar" type="ProgressBar" parent="BarContainer" unique_id=1739072480]
+[node name="ArkBar" type="TextureProgressBar" parent="." unique_id=1827896031]
 unique_name_in_owner = true
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 136.0
-offset_bottom = 24.0
-theme_override_styles/background = SubResource("StyleBoxFlat_cadqa")
-theme_override_styles/fill = SubResource("StyleBoxFlat_rhs8c")
-show_percentage = false
-
-[node name="BarChaser" type="ProgressBar" parent="BarContainer" unique_id=429415386]
-unique_name_in_owner = true
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 136.0
-offset_bottom = 24.0
-theme_override_styles/background = SubResource("StyleBoxFlat_i0keh")
-theme_override_styles/fill = SubResource("StyleBoxFlat_2gw1j")
-show_percentage = false
-
-[node name="Timer" type="Timer" parent="." unique_id=277835653]
+offset_left = 256.0
+offset_top = 116.0
+offset_right = 384.0
+offset_bottom = 244.0
+step = 0.0
+value = 100.0
+fill_mode = 4
+texture_progress = SubResource("GradientTexture2D_rhs8c")

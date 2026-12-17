@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cx42qrec7nk4u"]
+
+[ext_resource type="Script" uid="uid://b2d4gunmn1eg0" path="res://game_objects/obstacles/asteroid/asteroid.gd" id="1_phr21"]
+[ext_resource type="PackedScene" uid="uid://hsefjfdtt1nw" path="res://game_objects/obstacles/shrapnel/shrapnel.tscn" id="2_e5s82"]
+[ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="3_6no6u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e5s82"]
+shader = ExtResource("3_6no6u")
+shader_parameter/pixel_scale = 32.0
+shader_parameter/surface_radius = 0.3850000182875
+shader_parameter/atmosphere_radius = 0.462000021945
+shader_parameter/ocean_color = Color(0.55250466, 0.511675, 0.49721235, 1)
+shader_parameter/land_color = Color(0.38116387, 0.382829, 0.37523833, 1)
+shader_parameter/cloud_color = Color(0.95, 0.94, 0.9, 1)
+shader_parameter/atmosphere_color = Color(0.54218996, 0.5155028, 0.5433907, 0.4509804)
+shader_parameter/shadow_tint = Color(0.06, 0.08, 0.14, 1)
+shader_parameter/continent_scale = 2.5
+shader_parameter/land_amount = 0.48
+shader_parameter/seed = 24.0
+shader_parameter/planet_spin_speed = -0.24999997392289997
+shader_parameter/cloud_cover = 0.37999999150624
+shader_parameter/cloud_spin_speed = 0.08
+shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
+shader_parameter/shade_steps = 4
+shader_parameter/night_brightness = 0.08
+shader_parameter/is_sun = false
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mti6b"]
+radius = 11.0
+
+[node name="Asteroid" type="Area2D" unique_id=1706491682]
+script = ExtResource("1_phr21")
+shrapnel_scene = ExtResource("2_e5s82")
+
+[node name="AsteroidSprite" type="ColorRect" parent="." unique_id=1690535306]
+material = SubResource("ShaderMaterial_e5s82")
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1982969545]
+shape = SubResource("CircleShape2D_mti6b")

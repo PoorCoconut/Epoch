@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bg0dyk8r1rpci"]
+
+[ext_resource type="Script" uid="uid://by8ocskqkctuw" path="res://vfx/particles/Explosion/Small/small_explosion.gd" id="1_8b8cy"]
+
+[sub_resource type="Curve" id="Curve_8x5h1"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.13120566, 1), 0.0, 0.0, 0, 0, Vector2(0.85460985, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_0jxh6"]
+offsets = PackedFloat32Array(0, 0.80078125, 1)
+colors = PackedColorArray(1, 0.8, 0.5176471, 1, 1, 0, 0, 1, 1, 1, 0, 0)
+
+[node name="SmallExplosion" type="CPUParticles2D" unique_id=481033720]
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+speed_scale = 0.5
+explosiveness = 0.6
+randomness = 1.0
+lifetime_randomness = 0.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 67.57
+angular_velocity_min = -45.0
+angular_velocity_max = 45.0
+damping_max = 30.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_8x5h1")
+color_ramp = SubResource("Gradient_0jxh6")
+script = ExtResource("1_8b8cy")

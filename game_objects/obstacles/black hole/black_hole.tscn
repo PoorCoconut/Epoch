@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dfuoy60l6lcr2"]
 
 [ext_resource type="Shader" uid="uid://dub4l23l8ft1b" path="res://vfx/shaders/black_hole.gdshader" id="1_5sl75"]
+[ext_resource type="Script" uid="uid://ck0jky8hrqjbr" path="res://game_objects/obstacles/black hole/black_hole.gd" id="1_7wui1"]
+[ext_resource type="PackedScene" uid="uid://bm3ypmhkcb7w6" path="res://systems/GravityPullComponent/gravity_pull_component.tscn" id="2_m6jrd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qg8pw"]
 shader = ExtResource("1_5sl75")
@@ -8,7 +10,13 @@ shader_parameter/_ShowDebugColors = false
 shader_parameter/_DistortionStrenght = 2.0
 shader_parameter/_Attenuation = 10.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 14.035668
+
 [node name="BlackHole" type="Area2D" unique_id=363533633]
+collision_layer = 2
+script = ExtResource("1_7wui1")
+player_drag_strength = 10.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1354922754]
 material = SubResource("ShaderMaterial_qg8pw")
@@ -17,3 +25,10 @@ offset_top = -32.0
 offset_right = 32.0
 offset_bottom = 32.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="GravityPullComponent" parent="." unique_id=1735306173 instance=ExtResource("2_m6jrd")]
+strength = 1200000.0
+max_range = 150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813002017]
+shape = SubResource("CircleShape2D_4kxuq")

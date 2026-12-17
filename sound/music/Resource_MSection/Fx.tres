@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MusicSection" format=3 uid="uid://dhd8tjj72wg26"]
+
+[ext_resource type="Script" uid="uid://bpm6vroc8prtv" path="res://systems/Custom Music Track Resource/music_section.gd" id="1_4n0dp"]
+[ext_resource type="AudioStream" uid="uid://c877l5r2ww4uy" path="res://sound/music/Epochalypse/Perc.ogg" id="2_jsi22"]
+[ext_resource type="AudioStream" uid="uid://cxm1rymrlwwe8" path="res://sound/music/Epochalypse/Risers.ogg" id="3_pv5rv"]
+[ext_resource type="AudioStream" uid="uid://co721yjeydcmf" path="res://sound/music/Epochalypse/Tick.ogg" id="4_bmhm7"]
+
+[resource]
+script = ExtResource("1_4n0dp")
+section_name = "Fx"
+stems = Array[AudioStream]([ExtResource("2_jsi22"), ExtResource("3_pv5rv"), ExtResource("4_bmhm7")])

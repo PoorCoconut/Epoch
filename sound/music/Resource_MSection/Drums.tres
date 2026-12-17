@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicSection" format=3 uid="uid://df3u5b4etlipy"]
+
+[ext_resource type="Script" uid="uid://bpm6vroc8prtv" path="res://systems/Custom Music Track Resource/music_section.gd" id="1_emvlp"]
+[ext_resource type="AudioStream" uid="uid://dokxabu23r0tw" path="res://sound/music/Epochalypse/Drum_Kick.ogg" id="2_bcm2b"]
+[ext_resource type="AudioStream" uid="uid://bivxnkpr1c0fd" path="res://sound/music/Epochalypse/Drum_Clap.ogg" id="3_yday3"]
+[ext_resource type="AudioStream" uid="uid://do68b16l04rls" path="res://sound/music/Epochalypse/Drum_Hats.ogg" id="4_141k4"]
+[ext_resource type="AudioStream" uid="uid://jjgcxaemmouw" path="res://sound/music/Epochalypse/Drum_Snare.ogg" id="5_v5xvu"]
+
+[resource]
+script = ExtResource("1_emvlp")
+section_name = "Drums"
+stems = Array[AudioStream]([ExtResource("2_bcm2b"), ExtResource("3_yday3"), ExtResource("4_141k4"), ExtResource("5_v5xvu")])

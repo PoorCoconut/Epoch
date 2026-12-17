@@ -1,4 +1,5 @@
 extends Camera2D
+class_name WorldCameraComponent
 
 enum CameraMode { 
 	##The Camera is fixed in a room. When the target moves out of the room, it moves 1 "room" towards the target's direction.
@@ -9,7 +10,7 @@ enum CameraMode {
 @export var camera_mode: CameraMode = CameraMode.ENTITY_ATTACHED
 
 
-@export var target : CharacterBody2D
+@export var target : Node2D
 @export var following : bool = true
 
 var cameraShakeNoise : FastNoiseLite

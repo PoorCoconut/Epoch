@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r18l7cagkk2j" path="res://game_objects/gas giant/gas_giant.gd" id="1_m8mkt"]
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_p8p70"]
+[ext_resource type="PackedScene" uid="uid://bm3ypmhkcb7w6" path="res://systems/GravityPullComponent/gravity_pull_component.tscn" id="3_ajyyy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
 shader = ExtResource("1_p8p70")
@@ -16,7 +17,7 @@ shader_parameter/shadow_tint = Color(0.14599109, 0.05260151, 0, 1)
 shader_parameter/continent_scale = 6.0
 shader_parameter/land_amount = 0.48
 shader_parameter/seed = 34.0
-shader_parameter/planet_spin_speed = -1.4999999925493999
+shader_parameter/planet_spin_speed = -1.4999999925494
 shader_parameter/cloud_cover = 0.5999999865888
 shader_parameter/cloud_spin_speed = -0.29999997466796
 shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
@@ -24,13 +25,23 @@ shader_parameter/shade_steps = 4
 shader_parameter/night_brightness = 0.08
 shader_parameter/is_sun = false
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 19.026299
+
 [node name="GasGiant" type="Area2D" unique_id=149265487]
 script = ExtResource("1_m8mkt")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1220784518]
+[node name="PlanetSprite" type="ColorRect" parent="." unique_id=1220784518]
 material = SubResource("ShaderMaterial_4kxuq")
 offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
 offset_bottom = 24.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="GravityPullComponent" parent="." unique_id=1735306173 instance=ExtResource("3_ajyyy")]
+strength = 600000.0
+min_distance = 24.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1815632970]
+shape = SubResource("CircleShape2D_4kxuq")

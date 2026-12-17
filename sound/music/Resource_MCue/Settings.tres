@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MusicCue" format=3 uid="uid://cqxqeh6nt0g5t"]
+
+[ext_resource type="Script" uid="uid://bdcwp8dgrn5sg" path="res://systems/Custom Music Track Resource/music_cue.gd" id="1_muwv4"]
+
+[resource]
+script = ExtResource("1_muwv4")
+cue_name = "Settings"
+layers = ["Base", "Tick"]
+metadata/_custom_type_script = "uid://bdcwp8dgrn5sg"

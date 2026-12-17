@@ -39,6 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func show_menu() -> void:
 	self.show()
+	vol_master_slider.grab_focus()
 	get_tree().paused = true 
 	
 	# 1. Enable the filter and start it at the maximum "normal" frequency

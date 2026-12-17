@@ -2,16 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://bkrih4wj555nw" path="res://systems/Pause Menu Component/pause_menu_component.tscn" id="1_1pxw3"]
 [ext_resource type="Shader" uid="uid://dnwn0ldpqn522" path="res://vfx/shaders/space_background.gdshader" id="1_61ida"]
+[ext_resource type="Script" uid="uid://dtj3a6fh47yac" path="res://game_scenes/worlds/sun_system.gd" id="1_m2a3j"]
 [ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="1_whbbs"]
-[ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/space_black.gdshader" id="2_0d5cq"]
+[ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/shaders/space_black.gdshader" id="2_0d5cq"]
+[ext_resource type="PackedScene" uid="uid://c2k4x4lh15vpw" path="res://systems/Obstacle Spawner/obstacle_spawner.tscn" id="2_q6u3w"]
 [ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="2_ubpj4"]
 [ext_resource type="PackedScene" uid="uid://btbcu7i2ahwq5" path="res://systems/HUD/player_hud.tscn" id="2_uhgh7"]
 [ext_resource type="Shader" uid="uid://cgj1runpib6f" path="res://vfx/shaders/orbital_ring.gdshader" id="3_0d5cq"]
 [ext_resource type="PackedScene" uid="uid://b3fobc4mms4jw" path="res://systems/World Camera Component/world_camera_component.tscn" id="3_61ida"]
+[ext_resource type="PackedScene" uid="uid://dx4k5wgwt3u7u" path="res://game_objects/obstacles/comet/comet.tscn" id="3_mr44p"]
+[ext_resource type="PackedScene" uid="uid://dnhoobr01w5i8" path="res://game_objects/obstacles/solar flare/solar_flare.tscn" id="4_1txpa"]
+[ext_resource type="PackedScene" uid="uid://dfuoy60l6lcr2" path="res://game_objects/obstacles/black hole/black_hole.tscn" id="5_18ism"]
+[ext_resource type="PackedScene" uid="uid://cx42qrec7nk4u" path="res://game_objects/obstacles/asteroid/asteroid.tscn" id="6_1txpa"]
 [ext_resource type="Shader" uid="uid://bklbrhwgqubqx" path="res://vfx/shaders/pixelate.gdshader" id="7_1pxw3"]
+[ext_resource type="PackedScene" uid="uid://dcrpwxhctvf3c" path="res://game_objects/obstacles/death laser/death_laser.tscn" id="7_18ism"]
 [ext_resource type="Texture2D" uid="uid://cjh75h5ar2dyc" path="res://game_assets/Gears/2.png" id="7_lokor"]
 [ext_resource type="PackedScene" uid="uid://bai7eav4cqfxf" path="res://game_objects/gas giant/gas_giant.tscn" id="7_mnwd2"]
-[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://game_scenes/worlds/gear.gdshader" id="9_i2o4t"]
+[ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://vfx/shaders/gear.gdshader" id="9_i2o4t"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lokor"]
 noise_type = 3
@@ -123,7 +130,7 @@ _data = {
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mti6b"]
 shader = ExtResource("9_i2o4t")
 shader_parameter/pixel_scale = 360.0
-shader_parameter/gear_color = Color(0.55, 0.48, 0.38, 0.22)
+shader_parameter/gear_color = Color(0.54901963, 0.47843137, 0.38039216, 0.21960784)
 shader_parameter/inner_radius_px = 45.0
 shader_parameter/outer_radius_px = 155.0
 shader_parameter/border_thickness_px = 4.0
@@ -147,26 +154,48 @@ shader_parameter/tooth_height_px = 7.31
 shader_parameter/rotation_speed = 0.02
 
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
+script = ExtResource("1_m2a3j")
+
+[node name="ObstacleSpawner" parent="." unique_id=701393502 node_paths=PackedStringArray("sun_node", "gas_giant_node", "player_node") instance=ExtResource("2_q6u3w")]
+sun_node = NodePath("../Sun")
+gas_giant_node = NodePath("../GasGiant")
+player_node = NodePath("../PlayerPlanet")
+comet_scene = ExtResource("3_mr44p")
+solar_flare_scene = ExtResource("4_1txpa")
+black_hole_scene = ExtResource("5_18ism")
+asteroid_scene = ExtResource("6_1txpa")
+death_laser_scene = ExtResource("7_18ism")
 
 [node name="PauseMenuComponent" parent="." unique_id=547681459 instance=ExtResource("1_1pxw3")]
 visible = false
+menu_path = "uid://camlgx74mlna4"
 
-[node name="PlayerHUD" parent="." unique_id=1878162404 instance=ExtResource("2_uhgh7")]
+[node name="PlayerHUD" parent="." unique_id=1878162404 node_paths=PackedStringArray("player_node") instance=ExtResource("2_uhgh7")]
+player_node = NodePath("../PlayerPlanet")
 
-[node name="DeepSpaceBG" type="ColorRect" parent="." unique_id=1582884874]
+[node name="BackgroundStuff" type="Control" parent="." unique_id=1753207630]
+z_index = -1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DeepSpaceBG" type="ColorRect" parent="BackgroundStuff" unique_id=1582884874]
 material = SubResource("ShaderMaterial_gkys5")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -64.0
 offset_top = -64.0
-offset_right = 704.0
+offset_right = 664.0
 offset_bottom = 416.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TwinklingStarsBG" type="ColorRect" parent="." unique_id=2070665653]
+[node name="TwinklingStarsBG" type="ColorRect" parent="BackgroundStuff" unique_id=2070665653]
 material = SubResource("ShaderMaterial_i2o4t")
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -177,34 +206,39 @@ offset_bottom = 424.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RotationLine" type="ColorRect" parent="." unique_id=1332429781]
+[node name="RotationLine" type="ColorRect" parent="BackgroundStuff" unique_id=1332429781]
 material = SubResource("ShaderMaterial_4kxuq")
+layout_mode = 0
 offset_left = 140.0
 offset_right = 500.0
 offset_bottom = 360.0
 pivot_offset = Vector2(180, 180)
 
-[node name="RotationLine2" type="ColorRect" parent="." unique_id=2092805542]
+[node name="RotationLine2" type="ColorRect" parent="BackgroundStuff" unique_id=2092805542]
 material = SubResource("ShaderMaterial_uhgh7")
+layout_mode = 0
 offset_left = -170.0
 offset_top = -310.0
 offset_right = 810.0
 offset_bottom = 670.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
-position = Vector2(320, 180)
-
 [node name="PlayerPlanet" parent="." unique_id=641030574 node_paths=PackedStringArray("sun_node") instance=ExtResource("2_ubpj4")]
 position = Vector2(320, 180)
 sun_node = NodePath("../Sun")
 base_orbit_speed = 0.1
+ark_build_duration = 180.0
+danger_threshold = 0.4
+city_arc_radius = 13.0
 
 [node name="GasGiant" parent="." unique_id=149265487 node_paths=PackedStringArray("sun_node") instance=ExtResource("7_mnwd2")]
 position = Vector2(320, 180)
 sun_node = NodePath("../Sun")
 base_orbit_radius = 224.0
 base_orbit_speed = -0.1
+
+[node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
+position = Vector2(320, 180)
 
 [node name="WorldCameraComponent" parent="." unique_id=1725945058 instance=ExtResource("3_61ida")]
 position = Vector2(320, 180)
@@ -225,11 +259,11 @@ autoplay = &"SpinGear"
 
 [node name="Gear" type="ColorRect" parent="Gears" unique_id=94286723]
 material = SubResource("ShaderMaterial_mti6b")
-offset_left = 248.0
-offset_top = 108.0
-offset_right = 392.0
-offset_bottom = 252.0
-pivot_offset = Vector2(72, 72)
+offset_left = 262.0
+offset_top = 122.0
+offset_right = 378.0
+offset_bottom = 238.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Gear2" type="ColorRect" parent="Gears" unique_id=1898512262]
 material = SubResource("ShaderMaterial_mnwd2")
@@ -238,3 +272,7 @@ offset_top = -76.0
 offset_right = 576.0
 offset_bottom = 436.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]
+[connection signal="city_lost" from="PlayerPlanet" to="." method="_on_player_planet_city_lost"]
+[connection signal="planet_destroyed" from="PlayerPlanet" to="." method="_on_player_planet_planet_destroyed"]

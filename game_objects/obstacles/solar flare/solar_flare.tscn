@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dnhoobr01w5i8"]
+
+[ext_resource type="Script" uid="uid://cfxgrxoah5j4w" path="res://game_objects/obstacles/solar flare/solar_flare.gd" id="1_avmgq"]
+[ext_resource type="Shader" uid="uid://dns0mn68v8eax" path="res://vfx/shaders/solar_flare.gdshader" id="2_uxjwg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("2_uxjwg")
+shader_parameter/telegraph = 0.3750000178125
+shader_parameter/progress = 0.0
+shader_parameter/flare_angle = 0.0
+shader_parameter/cone_half_angle = 1.57000005245209
+shader_parameter/curve_amount = 0.14
+shader_parameter/lobe_count = 1
+shader_parameter/lobe_irregularity = 1.0
+shader_parameter/lobe_blend = 0.25
+shader_parameter/pixel_scale = 560.00002584
+shader_parameter/seed = 56.4050026792375
+shader_parameter/sway_speed = 3.42300015933262
+shader_parameter/sway_strength = 0.02800000133
+shader_parameter/wave_noise_scale = 18.9430008522925
+shader_parameter/time_offset = 0.0
+
+[node name="SolarFlare" type="Area2D" unique_id=1957276740]
+script = ExtResource("1_avmgq")
+
+[node name="FlareSprite" type="ColorRect" parent="." unique_id=1284415514]
+material = SubResource("ShaderMaterial_4kxuq")
+offset_left = -280.0
+offset_top = -280.0
+offset_right = 280.0
+offset_bottom = 280.0
+pivot_offset_ratio = Vector2(0.5, 0.5)

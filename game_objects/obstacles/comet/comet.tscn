@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://dx4k5wgwt3u7u"]
 
+[ext_resource type="Script" uid="uid://creo7od1orb51" path="res://game_objects/obstacles/comet/comet.gd" id="1_v1g4j"]
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_yk4ov"]
 [ext_resource type="PackedScene" uid="uid://depdp5g8qy1y" path="res://systems/Trail Component/trail.tscn" id="2_6i0hq"]
+[ext_resource type="PackedScene" uid="uid://bg0dyk8r1rpci" path="res://vfx/particles/Explosion/Small/small_explosion.tscn" id="2_rlnum"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
 shader = ExtResource("1_yk4ov")
 shader_parameter/pixel_scale = 16.0
 shader_parameter/surface_radius = 0.36
-shader_parameter/atmosphere_radius = 0.409999994561
+shader_parameter/atmosphere_radius = 0.43200002052
 shader_parameter/ocean_color = Color(0.02334384, 0.1411627, 0.1538561, 1)
 shader_parameter/land_color = Color(0.13976353, 0.2169188, 0.26072538, 1)
 shader_parameter/cloud_color = Color(0.16670725, 0.49361694, 0.5725659, 1)
-shader_parameter/atmosphere_color = Color(0.45, 0.72, 0.85, 0.45)
+shader_parameter/atmosphere_color = Color(0.47772282, 0.7405116, 0.8670985, 1)
 shader_parameter/shadow_tint = Color(0.06, 0.08, 0.14, 1)
 shader_parameter/continent_scale = 10.0
 shader_parameter/land_amount = 0.56999998725936
@@ -24,9 +26,16 @@ shader_parameter/shade_steps = 4
 shader_parameter/night_brightness = 0.08
 shader_parameter/is_sun = false
 
-[node name="Comet" type="Area2D" unique_id=750373370]
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 5.0
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1236459319]
+[node name="Comet" type="Area2D" unique_id=750373370]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_v1g4j")
+small_explosion_scene = ExtResource("2_rlnum")
+
+[node name="Sprite" type="ColorRect" parent="." unique_id=1236459319]
 material = SubResource("ShaderMaterial_4kxuq")
 offset_left = -8.0
 offset_top = -8.0
@@ -34,4 +43,10 @@ offset_right = 8.0
 offset_bottom = 8.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Trail" parent="." unique_id=1115313834 instance=ExtResource("2_6i0hq")]
+[node name="Trail" parent="." unique_id=1115313834 node_paths=PackedStringArray("target_node") instance=ExtResource("2_6i0hq")]
+begin_cap_mode = 2
+MAX_LENGTH = 40
+target_node = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295915898]
+shape = SubResource("CircleShape2D_4kxuq")
