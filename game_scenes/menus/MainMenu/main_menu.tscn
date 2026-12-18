@@ -253,14 +253,15 @@ base_orbit_speed = -0.1
 
 [node name="GameDev" type="Label" parent="GasGiant" unique_id=800014950]
 modulate = Color(1, 1, 1, 0)
-offset_left = -55.0
+offset_left = -57.000015
 offset_top = -72.0
-offset_right = 60.0
+offset_right = 57.999985
 offset_bottom = -37.0
 theme_override_fonts/font = ExtResource("9_rl4ky")
 theme_override_font_sizes/font_size = 10
-text = "Game Made by
-Crafty coco"
+text = "Game and Music 
+Made by
+Crafty Coco"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -314,11 +315,12 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 114.0
-offset_bottom = 242.0
+offset_top = 116.0
+offset_bottom = 244.0
 grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 bbcode_enabled = true
-text = "E  P         C  H"
+text = "E  P        C  H"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1

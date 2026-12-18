@@ -201,6 +201,7 @@ func _rebuild_city(city_name: String) -> void:
 func take_damage(amount: int = 1, destroy_city: bool = false) -> void:
 	GameManager.do_camera_shake(3, 0.5)
 	SoundBank.play_sfx("player_hit")
+	
 	if is_in_menu or is_destroyed:
 		return
 		
