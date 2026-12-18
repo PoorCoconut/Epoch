@@ -19,12 +19,15 @@
 [ext_resource type="Texture2D" uid="uid://cjh75h5ar2dyc" path="res://game_assets/Gears/2.png" id="7_lokor"]
 [ext_resource type="PackedScene" uid="uid://bai7eav4cqfxf" path="res://game_objects/gas giant/gas_giant.tscn" id="7_mnwd2"]
 [ext_resource type="Shader" uid="uid://c2orf3a5jglbf" path="res://vfx/shaders/gear.gdshader" id="9_i2o4t"]
+[ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="16_bbmhm"]
+[ext_resource type="AudioStream" uid="uid://d4h1wjnxceqoj" path="res://sound/sfx/sfx_ark_charge.mp3" id="20_k3rqg"]
+[ext_resource type="AudioStream" uid="uid://ceuofwwknkllm" path="res://sound/sfx/sfx_ark_warp.mp3" id="21_bbmhm"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lokor"]
 noise_type = 3
 frequency = 0.0089
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1txpa"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bbmhm"]
 noise = SubResource("FastNoiseLite_lokor")
 seamless = true
 
@@ -34,7 +37,7 @@ shader_parameter/pixel_scale = 480.0
 shader_parameter/stars_on = true
 shader_parameter/stars_flicker = true
 shader_parameter/timeScaleFactor = 0.04
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_1txpa")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_bbmhm")
 shader_parameter/colour_muiltiplier = Color(0.4503752, 0.911878, 0.9999998, 1)
 shader_parameter/colour_muiltiplier2 = Color(0.47128284, 0.32918724, 0.6341113, 1)
 shader_parameter/brightness = 1.2
@@ -287,9 +290,430 @@ _data = {
 &"gameover": SubResource("Animation_18ism")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hdkyx"]
+shader = ExtResource("16_bbmhm")
+shader_parameter/pixel_scale = 192.0
+shader_parameter/surface_radius = 0.0650000030875
+shader_parameter/atmosphere_radius = 0.23600001121
+shader_parameter/opacity = 0.0
+shader_parameter/ocean_color = Color(0.8991362, 0.5029661, 1.92523e-07, 1)
+shader_parameter/land_color = Color(0.9137255, 0.7607843, 0, 1)
+shader_parameter/cloud_color = Color(0.9490196, 0.654902, 0, 1)
+shader_parameter/atmosphere_color = Color(0.87058824, 0.63529414, 0, 0.2627451)
+shader_parameter/shadow_tint = Color(0.05828052, 0.036327537, 0.23976818, 1)
+shader_parameter/continent_scale = 5.0
+shader_parameter/land_amount = 0.48999998904752
+shader_parameter/seed = 37.0
+shader_parameter/planet_spin_speed = 0.2000000327826399
+shader_parameter/cloud_cover = 0.42999999038864
+shader_parameter/cloud_spin_speed = 0.08
+shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
+shader_parameter/shade_steps = 4
+shader_parameter/night_brightness = 0.08
+shader_parameter/is_sun = true
+
+[sub_resource type="Animation" id="Animation_k3rqg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArkCharge:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArkWarp:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArkWarp:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/fragmentation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [5.0000002375]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/distortion")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.9930000471675]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/clouds_intesity")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.27800001739610003]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerPlanet:base_orbit_speed")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackgroundStuff/TwinklingStarsBG:material:shader_parameter/offset")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GasGiant/PlanetSprite:material:shader_parameter/opacity")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sun/SunSprite:material:shader_parameter/opacity")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("OtherSun/SunSprite:material:shader_parameter/opacity")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WinText/T1:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WinText/T2:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WinText/T3:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WinText/T4:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WinText/T5:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bbmhm"]
+resource_name = "win"
+length = 21.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArkCharge:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArkWarp:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(7.133333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArkWarp:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(7.1333337, 9.5, 11),
+"transitions": PackedFloat32Array(1, 3.1383355, 1),
+"update": 0,
+"values": [0.0, 0.0, -80.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/fragmentation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 8, 11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [5.0000002375, 10.000000475, 5.0000002375]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/distortion")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 8, 11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.9930000471675, 4.00000019, 0.9930000471675]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("BackgroundStuff/DeepSpaceBG:material:shader_parameter/clouds_intesity")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 8, 11),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.27800001739610003, 0.5, 0.27800001739610003]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PlayerPlanet:base_orbit_speed")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 7, 11.1),
+"transitions": PackedFloat32Array(3.1383355, 1, 1),
+"update": 0,
+"values": [0.1, -10.0, 0.1]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackgroundStuff/TwinklingStarsBG:material:shader_parameter/offset")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(3.4822025, 0.10881889),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10000)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GasGiant/PlanetSprite:material:shader_parameter/opacity")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sun/SunSprite:material:shader_parameter/opacity")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("OtherSun/SunSprite:material:shader_parameter/opacity")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 8, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WinText/T1:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 12, 13),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WinText/T2:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 14, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("WinText/T3:modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 16.1, 17.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("WinText/T4:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 18.8, 19.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("WinText/T5:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 19.8, 21),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hdkyx"]
+_data = {
+&"RESET": SubResource("Animation_k3rqg"),
+&"win": SubResource("Animation_bbmhm")
+}
+
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
 script = ExtResource("1_m2a3j")
-next_level_path = "uid://camlgx74mlna4"
+menu_path = "uid://camlgx74mlna4"
+stats_path = "uid://dddlprenx42en"
 
 [node name="ObstacleSpawner" parent="." unique_id=701393502 node_paths=PackedStringArray("sun_node", "gas_giant_node", "player_node") instance=ExtResource("2_q6u3w")]
 sun_node = NodePath("../Sun")
@@ -362,7 +786,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 position = Vector2(320, 180)
 sun_node = NodePath("../Sun")
 base_orbit_speed = 0.1
-ark_build_duration = 180.0
+ark_build_duration = 120.0
 danger_threshold = 0.4
 city_arc_radius = 13.0
 
@@ -372,8 +796,9 @@ sun_node = NodePath("../Sun")
 base_orbit_radius = 224.0
 base_orbit_speed = -0.1
 
-[node name="Sun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
+[node name="Sun" parent="." unique_id=561880953 instance=ExtResource("1_whbbs")]
 position = Vector2(320, 180)
+expansion_duration = 240.0
 
 [node name="WorldCameraComponent" parent="." unique_id=1725945058 instance=ExtResource("3_61ida")]
 position = Vector2(320, 180)
@@ -478,7 +903,90 @@ visible_ratio = 0.0
 [node name="GameOverAnim" type="AnimationPlayer" parent="GameOverText" unique_id=281812726]
 libraries/ = SubResource("AnimationLibrary_k3rqg")
 
+[node name="OtherSun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
+position = Vector2(320, 180)
+
+[node name="SunSprite" parent="OtherSun" index="0" unique_id=104765609]
+material = SubResource("ShaderMaterial_hdkyx")
+
+[node name="GravityPullComponent" parent="OtherSun" index="3" unique_id=1735306173]
+enabled = false
+
+[node name="ArkCharge" type="AudioStreamPlayer" parent="." unique_id=305077301]
+stream = ExtResource("20_k3rqg")
+bus = &"SFX"
+
+[node name="ArkWarp" type="AudioStreamPlayer" parent="." unique_id=1687971979]
+stream = ExtResource("21_bbmhm")
+pitch_scale = 0.6
+bus = &"SFX"
+
+[node name="ArkWarpAnimation" type="AnimationPlayer" parent="." unique_id=354304429]
+libraries/ = SubResource("AnimationLibrary_hdkyx")
+
+[node name="WinText" type="Node2D" parent="." unique_id=1057381911]
+
+[node name="T1" type="RichTextLabel" parent="WinText" unique_id=1248540181]
+modulate = Color(1, 1, 1, 0)
+offset_left = 112.0
+offset_top = 16.0
+offset_right = 528.0
+offset_bottom = 90.0
+bbcode_enabled = true
+text = "[wave freq=2.0 amp=50.0]IS THIS IT?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T2" type="RichTextLabel" parent="WinText" unique_id=1825761228]
+modulate = Color(1, 1, 1, 0)
+offset_left = -96.0
+offset_top = 136.0
+offset_right = 320.0
+offset_bottom = 210.0
+bbcode_enabled = true
+text = "[wave freq=1.0 amp=40.0]IS OUR JOURNEY..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T3" type="RichTextLabel" parent="WinText" unique_id=737071955]
+modulate = Color(1, 1, 1, 0)
+offset_left = 336.0
+offset_top = 136.0
+offset_right = 752.0
+offset_bottom = 210.0
+bbcode_enabled = true
+text = "[wave freq=1.0 amp=40.0]...finally over?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T4" type="RichTextLabel" parent="WinText" unique_id=1018202279]
+modulate = Color(1, 1, 1, 0)
+offset_left = 112.0
+offset_top = 272.0
+offset_right = 528.0
+offset_bottom = 346.0
+bbcode_enabled = true
+text = "[wave freq=5 amp=30.0]Thank the stars for your guidance!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="T5" type="RichTextLabel" parent="WinText" unique_id=267702636]
+modulate = Color(1, 1, 1, 0)
+offset_left = 328.0
+offset_top = 312.0
+offset_right = 744.0
+offset_bottom = 386.0
+bbcode_enabled = true
+text = "Press any to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]
 [connection signal="city_lost" from="PlayerPlanet" to="." method="_on_player_planet_city_lost"]
 [connection signal="planet_destroyed" from="PlayerPlanet" to="." method="_on_player_planet_planet_destroyed"]
 [connection signal="animation_finished" from="GameOverText/GameOverAnim" to="." method="_on_game_over_anim_animation_finished"]
+[connection signal="animation_finished" from="ArkWarpAnimation" to="." method="_on_ark_warp_animation_animation_finished"]
+
+[editable path="GasGiant"]
+[editable path="Sun"]
+[editable path="OtherSun"]

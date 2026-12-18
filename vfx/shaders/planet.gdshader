@@ -6,6 +6,7 @@ render_mode unshaded;
 uniform float pixel_scale : hint_range(8.0, 256.0, 1.0) = 48.0;
 uniform float surface_radius : hint_range(0.0, 0.5) = 0.36;
 uniform float atmosphere_radius : hint_range(0.0, 0.5) = 0.44;
+uniform float opacity : hint_range(0.0, 1.0) = 1.0;
 
 // 2. YOUR COLORS (Interchangeable directly in the Inspector!)
 uniform vec4 ocean_color : source_color = vec4(0.18, 0.36, 0.48, 1.0);
@@ -66,6 +67,10 @@ mat2 rotate2d(float a) {
 }
 
 void fragment() {
+	if (opacity <= 0.001) {
+		discard;
+	}
+
 	// 1. Lock to pixel grid
 	vec2 pixel_coord = floor(UV * pixel_scale);
 	vec2 grid_uv = (pixel_coord + 0.5) / pixel_scale;
@@ -104,7 +109,7 @@ void fragment() {
 		// Fade atmosphere slightly near the outer pixel edge
 		float edge_fade = 1.0 - smoothstep(surface_radius, atmosphere_radius, dist);
 		vec3 atmo_rgb = mix(shadow_tint.rgb, atmosphere_color.rgb, light);
-		COLOR = vec4(atmo_rgb, atmosphere_color.a * (0.4 + 0.6 * edge_fade));
+		COLOR = vec4(atmo_rgb, atmosphere_color.a * (0.4 + 0.6 * edge_fade) * opacity);
 	} else {
 		// 5. Render 3D Planet Surface (Continents + Drifting Clouds)
 		vec3 surf_pos = sphere_normal;
@@ -130,6 +135,6 @@ void fragment() {
 		float rim = smoothstep(0.65, 1.0, r_norm);
 		shaded_rgb = mix(shaded_rgb, atmosphere_color.rgb * light, rim * atmosphere_color.a);
 
-		COLOR = vec4(shaded_rgb, 1.0);
+		COLOR = vec4(shaded_rgb, opacity);
 	}
 }

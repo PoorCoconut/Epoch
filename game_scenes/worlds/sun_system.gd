@@ -1,8 +1,11 @@
 extends Node2D
 
-@export_file("*.tscn") var next_level_path: String
+@export_file("*.tscn") var menu_path: String
+@export_file("*.tscn") var stats_path: String
 @onready var game_over_anim: AnimationPlayer = $GameOverText/GameOverAnim
+@onready var ark_warp_animation: AnimationPlayer = $ArkWarpAnimation
 var resettable : bool = false
+var game_won : bool= false
 
 func _ready() -> void:
 	MusicManager.change_music("Epochalypse", "Normal")
@@ -27,7 +30,7 @@ func _react_to_sun_stage(stage: String, _duration: float) -> void:
 
 
 func _on_player_planet_ark_completed() -> void:
-	print("YOU WIN")
+	ark_warp_animation.play("win")
 
 func _on_player_planet_planet_destroyed() -> void:
 	MusicManager.change_music("Epochalypse", "Pads", 10.0)
@@ -37,11 +40,23 @@ func _on_player_planet_planet_destroyed() -> void:
 func _on_player_planet_city_lost(_city_name: String) -> void:
 	MusicManager.add_layers(["Risers"])
 
-func _unhandled_input(_event: InputEvent) -> void:
-	if resettable:
-		if Input.is_anything_pressed():
-			GameManager.load_next_level(next_level_path)
+var _loading_next: bool = false
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _loading_next:
+		return
+	if not (game_won or resettable):
+		return
+
+	var is_key: bool = event is InputEventKey and event.pressed and not event.echo
+	var is_click: bool = event is InputEventMouseButton and event.pressed
+	if is_key or is_click:
+		_loading_next = true
+		GameManager.load_next_level(stats_path)
 
 
 func _on_game_over_anim_animation_finished(_anim_name: StringName) -> void:
 	resettable = true
+
+func _on_ark_warp_animation_animation_finished(_anim_name: StringName) -> void:
+	game_won = true

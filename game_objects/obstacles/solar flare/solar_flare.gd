@@ -118,4 +118,5 @@ func _check_player_hit() -> void:
 		var tween := create_tween()
 		tween.tween_property(player_node, "modulate", Color(1.8, 0.9, 0.5, 1.0), 0.1)
 		tween.tween_property(player_node, "modulate", Color.WHITE, 0.25)
+		GameManager.record_hit("flare_hits")
 		GameManager.do_camera_shake(3.0, 0.4)

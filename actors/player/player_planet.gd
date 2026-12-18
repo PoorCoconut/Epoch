@@ -133,6 +133,8 @@ func _physics_process(delta: float) -> void:
 		_update_cities_and_ark(delta)
 		_update_satellites(delta)
 	
+	if not is_in_menu and not is_destroyed and not is_ark_completed:
+		GameManager.run_stats["time"] += delta
 	queue_redraw()
 
 func _update_orbital_position() -> void:
@@ -197,6 +199,7 @@ func _rebuild_city(city_name: String) -> void:
 	city_temps[city_name] = 0.0 # Restored at a safe, balanced temperature
 	city_rebuilt.emit(city_name)
 	heal_satellite(1)
+	GameManager.record_city_healed()
 
 func take_damage(amount: int = 1, destroy_city: bool = false) -> void:
 	GameManager.do_camera_shake(3, 0.5)

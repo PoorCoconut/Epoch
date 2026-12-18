@@ -54,6 +54,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 	if area is Player:
 		area.take_damage(1, true)
+		GameManager.record_hit("asteroid_hits")
 		_explode()
 	elif area is Sun or area is GasGiant or area is BlackHole:
 		_explode()

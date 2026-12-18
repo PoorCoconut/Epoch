@@ -7,6 +7,28 @@ const SAVE_PATH : String = "user://savegame.json"
 func _ready() -> void:
 	print("GAME MANAGER LOADED!")
 
+var run_stats: Dictionary = {
+	"time": 0.0,
+	"total_hits": 0,
+	"comet_hits": 0,
+	"asteroid_hits": 0,
+	"shrapnel_hits": 0,
+	"laser_hits": 0,
+	"flare_hits": 0,
+	"cities_healed": 0,
+}
+
+func reset_stats() -> void:
+	for key in run_stats:
+		run_stats[key] = 0.0 if key == "time" else 0
+
+func record_hit(source: String) -> void:
+	run_stats["total_hits"] += 1
+	if run_stats.has(source):
+		run_stats[source] += 1
+
+func record_city_healed() -> void:
+	run_stats["cities_healed"] += 1
 
 ##SAVE FILE LOGIC
 func save_player_position(player_pos: Vector2) -> void:

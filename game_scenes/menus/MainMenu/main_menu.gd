@@ -29,6 +29,7 @@ var has_engaged_menu: bool = false
 @onready var wcc: WorldCameraComponent = $WorldCameraComponent
 
 func _ready() -> void:
+	GameManager.reset_stats()
 	MusicManager.change_music("Epochalypse", "Intro")
 	
 	# Initialize camera and credits alpha cleanly
@@ -240,6 +241,7 @@ func _on_slider_s_vol_value_changed(value: float) -> void:
 
 func _on_nuke_button_pressed() -> void:
 	SoundBank.play_sfx("supernova")
+	GameManager.reset_stats()
 	#Reset ALL Settings to default, including player position
 	%WarningLabel.hide()
 	%NukeButton.hide()

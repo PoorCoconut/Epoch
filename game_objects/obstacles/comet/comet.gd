@@ -14,6 +14,7 @@ var _is_destroyed: bool = false
 
 var _sprite_mat: ShaderMaterial
 var _is_sun_dead: bool = false
+var is_shrapnel: bool = false
 
 func _ready() -> void:
 	_pop_in(0.18)
@@ -54,6 +55,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 	if area is Player:
 		area.take_damage(1, true)
+		GameManager.record_hit("shrapnel_hits" if is_shrapnel else "comet_hits")
 		_shatter()
 	elif area is Sun or area is GasGiant or area is BlackHole:
 		# Sun vaporizes it, GasGiant shields the player, BlackHole swallows it

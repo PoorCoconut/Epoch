@@ -72,6 +72,7 @@ func _check_beam_hit() -> void:
 				return
 		_hit_player = true
 		player_node.take_damage(1, true)
+		GameManager.record_hit("laser_hits")
 
 func _draw() -> void:
 	var dir := Vector2.RIGHT.rotated(_angle)
