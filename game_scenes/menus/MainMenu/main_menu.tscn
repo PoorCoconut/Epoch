@@ -176,7 +176,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h6sl1")
-next_level_path = "uid://c8ffh17k8lnky"
+next_level_path = "uid://b3d7cjykujx8y"
 
 [node name="WorldCameraComponent" parent="." unique_id=1725945058 node_paths=PackedStringArray("target") instance=ExtResource("2_1d2w2")]
 position = Vector2(320, 180)

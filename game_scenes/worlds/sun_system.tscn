@@ -24,7 +24,7 @@
 noise_type = 3
 frequency = 0.0089
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_abyub"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1txpa"]
 noise = SubResource("FastNoiseLite_lokor")
 seamless = true
 
@@ -34,7 +34,7 @@ shader_parameter/pixel_scale = 480.0
 shader_parameter/stars_on = true
 shader_parameter/stars_flicker = true
 shader_parameter/timeScaleFactor = 0.04
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_abyub")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1txpa")
 shader_parameter/colour_muiltiplier = Color(0.4503752, 0.911878, 0.9999998, 1)
 shader_parameter/colour_muiltiplier2 = Color(0.47128284, 0.32918724, 0.6341113, 1)
 shader_parameter/brightness = 1.2
@@ -153,8 +153,143 @@ shader_parameter/tooth_count = 48.0
 shader_parameter/tooth_height_px = 7.31
 shader_parameter/rotation_speed = 0.02
 
+[sub_resource type="Animation" id="Animation_1txpa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel2:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RichTextLabel4:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RichTextLabel3:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RichTextLabel5:visible_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_18ism"]
+resource_name = "gameover"
+length = 9.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel2:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.5, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RichTextLabel4:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.5, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RichTextLabel3:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(5.5, 7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RichTextLabel5:visible_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(7, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k3rqg"]
+_data = {
+&"RESET": SubResource("Animation_1txpa"),
+&"gameover": SubResource("Animation_18ism")
+}
+
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
 script = ExtResource("1_m2a3j")
+next_level_path = "uid://camlgx74mlna4"
 
 [node name="ObstacleSpawner" parent="." unique_id=701393502 node_paths=PackedStringArray("sun_node", "gas_giant_node", "player_node") instance=ExtResource("2_q6u3w")]
 sun_node = NodePath("../Sun")
@@ -273,6 +408,77 @@ offset_right = 576.0
 offset_bottom = 436.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
+[node name="GameOverText" type="Node2D" parent="." unique_id=781211093]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GameOverText" unique_id=127431445]
+offset_left = 224.0
+offset_top = 40.0
+offset_right = 416.0
+offset_bottom = 64.0
+bbcode_enabled = true
+text = "[wave freq=1.0]AND THE WORLD..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="GameOverText" unique_id=1532788609]
+offset_left = 64.0
+offset_top = 168.0
+offset_right = 256.0
+offset_bottom = 192.0
+bbcode_enabled = true
+text = "[wave freq=1.0]...WAS"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="GameOverText" unique_id=518179110]
+offset_left = 400.0
+offset_top = 168.0
+offset_right = 592.0
+offset_bottom = 192.0
+bbcode_enabled = true
+text = "[wave freq=1.0]COVERED..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="GameOverText" unique_id=503575739]
+offset_left = 224.0
+offset_top = 304.0
+offset_right = 416.0
+offset_bottom = 328.0
+bbcode_enabled = true
+text = "[wave freq=1.0]IN DARKNESS"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="GameOverText" unique_id=409892528]
+offset_left = 432.0
+offset_top = 328.0
+offset_right = 640.0
+offset_bottom = 360.0
+bbcode_enabled = true
+text = "[wave freq=1.0]PRESS ANY TO CONTINUE"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="GameOverAnim" type="AnimationPlayer" parent="GameOverText" unique_id=281812726]
+libraries/ = SubResource("AnimationLibrary_k3rqg")
+
 [connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]
 [connection signal="city_lost" from="PlayerPlanet" to="." method="_on_player_planet_city_lost"]
 [connection signal="planet_destroyed" from="PlayerPlanet" to="." method="_on_player_planet_planet_destroyed"]
+[connection signal="animation_finished" from="GameOverText/GameOverAnim" to="." method="_on_game_over_anim_animation_finished"]

@@ -1,7 +1,12 @@
 extends Node2D
 
+@export_file("*.tscn") var next_level_path: String
+@onready var game_over_anim: AnimationPlayer = $GameOverText/GameOverAnim
+var resettable : bool = false
+
 func _ready() -> void:
 	MusicManager.change_music("Epochalypse", "Normal")
+	MusicManager.add_layers(["Pads", "Perc"])
 	MusicManager.add_layers(["Drum_Clap"], 20.0)
 	MusicManager.add_layers(["Drum_Hats"], 30.0)
 	MusicManager.add_layers(["Drum_Snare"], 40.0)
@@ -26,8 +31,17 @@ func _on_player_planet_ark_completed() -> void:
 
 func _on_player_planet_planet_destroyed() -> void:
 	MusicManager.change_music("Epochalypse", "Pads", 10.0)
-	print("YOU LOST")
+	game_over_anim.play("gameover")
 
 
 func _on_player_planet_city_lost(_city_name: String) -> void:
-	MusicManager.add_layers(["Drums", "Pads", "Perc", "Risers"])
+	MusicManager.add_layers(["Risers"])
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if resettable:
+		if Input.is_anything_pressed():
+			GameManager.load_next_level(next_level_path)
+
+
+func _on_game_over_anim_animation_finished(_anim_name: StringName) -> void:
+	resettable = true

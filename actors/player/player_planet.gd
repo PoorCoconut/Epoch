@@ -269,16 +269,16 @@ func _draw() -> void:
 		var dir: Vector2 = city_directions[city_name]
 		var center_angle: float = dir.angle()
 		var temp: float = city_temps[city_name]
-		var col: Color = Color(0.95, 0.82, 0.45, 0.95) # Healthy warm gold
+		var col: Color = Color("f2d173f2") # Healthy warm gold
 
 		if not city_alive[city_name]:
 			# Subtle pulsing progress hint as the city nears rebuilding!
 			var rebuild_ratio: float = 1.0 - clamp(city_rebuild_timers[city_name] / city_rebuild_time, 0.0, 1.0)
-			col = Color(0.22, 0.24, 0.30, 0.45).lerp(Color(0.65, 0.78, 0.85, 0.75), rebuild_ratio * 0.5)
+			col = Color("383d4d73").lerp(Color(0.65, 0.78, 0.85, 0.75), rebuild_ratio * 0.5)
 		elif temp > danger_threshold:
-			col = Color(1.0, 0.3, 0.2, 1.0) if blink else Color(1.0, 0.75, 0.3, 1.0) # Overheating flash
+			col = Color("ff4d33ff") if blink else Color(1.0, 0.75, 0.3, 1.0) # Overheating flash
 		elif temp < -danger_threshold:
-			col = Color(0.4, 0.95, 1.0, 1.0) if blink else Color(0.85, 0.95, 1.0, 1.0) # Freezing flash
+			col = Color("66f2ffff") if blink else Color(0.85, 0.95, 1.0, 1.0) # Freezing flash
 
 		draw_arc(
 			Vector2.ZERO,
