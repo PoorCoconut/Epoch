@@ -710,6 +710,22 @@ _data = {
 &"win": SubResource("Animation_bbmhm")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdkyx"]
+size = Vector2(320, 310)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1vfe"]
+size = Vector2(270, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(320, 360)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_78p8g"]
+bg_color = Color(0, 0, 0, 0.72156864)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdkyx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bbmhm"]
+
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
 script = ExtResource("1_m2a3j")
 menu_path = "uid://camlgx74mlna4"
@@ -981,11 +997,46 @@ text = "Press any to continue"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TouchControls" type="CanvasLayer" parent="." unique_id=2045738678 groups=["tcontrols"]]
+process_mode = 3
+
+[node name="LeftTouch" type="TouchScreenButton" parent="TouchControls" unique_id=1473257090]
+position = Vector2(160, 205)
+shape = SubResource("RectangleShape2D_hdkyx")
+shape_visible = false
+passby_press = true
+action = "move_left"
+
+[node name="LeftTouch2" type="TouchScreenButton" parent="TouchControls" unique_id=281594590]
+position = Vector2(185, 25)
+shape = SubResource("RectangleShape2D_r1vfe")
+shape_visible = false
+passby_press = true
+action = "move_left"
+
+[node name="RightTouch" type="TouchScreenButton" parent="TouchControls" unique_id=966940940]
+position = Vector2(480, 180)
+shape = SubResource("RectangleShape2D_4kxuq")
+shape_visible = false
+passby_press = true
+action = "move_right"
+
+[node name="Button" type="Button" parent="TouchControls" unique_id=520856226]
+modulate = Color(1, 1, 1, 0.39215687)
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_78p8g")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hdkyx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bbmhm")
+text = "❚❚"
+
+[connection signal="visibility_changed" from="PauseMenuComponent" to="." method="_on_pause_menu_component_visibility_changed"]
 [connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]
 [connection signal="city_lost" from="PlayerPlanet" to="." method="_on_player_planet_city_lost"]
 [connection signal="planet_destroyed" from="PlayerPlanet" to="." method="_on_player_planet_planet_destroyed"]
 [connection signal="animation_finished" from="GameOverText/GameOverAnim" to="." method="_on_game_over_anim_animation_finished"]
 [connection signal="animation_finished" from="ArkWarpAnimation" to="." method="_on_ark_warp_animation_animation_finished"]
+[connection signal="pressed" from="TouchControls/Button" to="." method="_on_button_pressed"]
 
 [editable path="GasGiant"]
 [editable path="Sun"]

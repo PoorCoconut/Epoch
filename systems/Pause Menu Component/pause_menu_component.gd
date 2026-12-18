@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name PauseMenuComponent
 
 @onready var vol_master_slider: HSlider = %VolMasterSlider 
 @onready var vol_music_slider: HSlider = %VolMusicSlider
@@ -31,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	#if GameManager.CURRENT_WORLD_STATE == "SOMETHING":
 		#return
 	
-	if event.is_action_pressed("ui_cancel"): 
+	if event.is_action_pressed("pause"): 
 		if get_tree().paused:
 			hide_menu()
 		else:
@@ -49,7 +50,7 @@ func show_menu() -> void:
 	# 2. Smoothly sweep the frequency down to a muffled 1500 Hz
 	if muffle_tween and muffle_tween.is_valid(): muffle_tween.kill()
 	muffle_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	muffle_tween.tween_property(low_pass_filter, "cutoff_hz", 1500.0, 0.4)\
+	muffle_tween.tween_property(low_pass_filter, "cutoff_hz", 292.0, 0.4)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func hide_menu() -> void:

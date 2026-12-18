@@ -6,6 +6,8 @@ extends Node2D
 @onready var ark_warp_animation: AnimationPlayer = $ArkWarpAnimation
 var resettable : bool = false
 var game_won : bool= false
+@onready var touch_controls: CanvasLayer = $TouchControls
+@onready var pause_menu_component: PauseMenuComponent = $PauseMenuComponent
 
 func _ready() -> void:
 	MusicManager.change_music("Epochalypse", "Normal")
@@ -60,3 +62,11 @@ func _on_game_over_anim_animation_finished(_anim_name: StringName) -> void:
 
 func _on_ark_warp_animation_animation_finished(_anim_name: StringName) -> void:
 	game_won = true
+
+
+func _on_pause_menu_component_visibility_changed() -> void:
+	touch_controls.visible = not pause_menu_component.visible
+
+
+func _on_button_pressed() -> void:
+	pause_menu_component.show_menu()

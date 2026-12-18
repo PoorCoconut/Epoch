@@ -30,7 +30,7 @@ func _ready() -> void:
 	_show_label(0)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("pause"):
 		if _active_tween and _active_tween.is_valid():
 			_active_tween.kill()
 		_finish_tutorial()
@@ -86,3 +86,9 @@ func _advance_to_next() -> void:
 func _finish_tutorial() -> void:
 	if level != "":
 		GameManager.load_next_level(level)
+
+
+func _on_skip_button_pressed() -> void:
+	if _active_tween and _active_tween.is_valid():
+			_active_tween.kill()
+	_finish_tutorial()
