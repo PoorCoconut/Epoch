@@ -527,29 +527,6 @@ layout_mode = 2
 text = "VIEWPORT SETTINGS"
 horizontal_alignment = 1
 
-[node name="ScreenResolution" type="VBoxContainer" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer" unique_id=2116790890]
-layout_mode = 2
-theme_override_constants/separation = 19
-
-[node name="Label" type="Label" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution" unique_id=495751952]
-layout_mode = 2
-text = "Window Size"
-
-[node name="VBoxContainer" type="HBoxContainer" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution" unique_id=1736728559]
-layout_mode = 2
-
-[node name="Button_1080p" type="Button" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer" unique_id=1520860721]
-layout_mode = 2
-text = "1980x1080"
-
-[node name="Button_720p" type="Button" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer" unique_id=1963271185]
-layout_mode = 2
-text = "1280x720"
-
-[node name="Button_540p" type="Button" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer" unique_id=976220345]
-layout_mode = 2
-text = "990x540"
-
 [node name="WindowMode" type="VBoxContainer" parent="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer" unique_id=1426119291]
 layout_mode = 2
 theme_override_constants/separation = 14
@@ -714,9 +691,6 @@ text = "BACK"
 [connection signal="value_changed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/SFXVolume/Slider_SVol" to="." method="_on_slider_s_vol_value_changed"]
 [connection signal="pressed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/NukeButton" to="." method="_on_nuke_button_pressed"]
 [connection signal="pressed" from="SettingsContainer/SettingsTabs/GeneralSettings/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
-[connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer/Button_1080p" to="." method="_on_button_1080p_pressed"]
-[connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer/Button_720p" to="." method="_on_button_720p_pressed"]
-[connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/ScreenResolution/VBoxContainer/Button_540p" to="." method="_on_button_540p_pressed"]
 [connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/WindowMode/VBoxContainer/Button_Windowed" to="." method="_on_button_windowed_pressed"]
 [connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/WindowMode/VBoxContainer/Button_Fullscreen" to="." method="_on_button_fullscreen_pressed"]
 [connection signal="pressed" from="SettingsContainer/SettingsTabs/ViewportSettings/VBoxContainer/WindowMode/VBoxContainer/Button_ExclusiveFullscreen" to="." method="_on_button_exclusive_fullscreen_pressed"]

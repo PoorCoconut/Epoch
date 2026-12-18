@@ -87,8 +87,7 @@ func _ready() -> void:
 	current_health = max_health
 	base_atmos_color = sprite_mat.get_shader_parameter("atmosphere_color")
 	base_shadow_tint = sprite_mat.get_shader_parameter("shadow_tint")
-	if not is_in_menu:
-		Events.sun_stage_changed.connect(_on_sun_stage_changed)
+	Events.sun_stage_changed.connect(_on_sun_stage_changed)
 	_init_satellites(max_health)
 	_update_orbital_position()
 
@@ -201,7 +200,7 @@ func _rebuild_city(city_name: String) -> void:
 
 func take_damage(amount: int = 1, destroy_city: bool = false) -> void:
 	GameManager.do_camera_shake(3, 0.5)
-	
+	SoundBank.play_sfx("player_hit")
 	if is_in_menu or is_destroyed:
 		return
 		
@@ -236,6 +235,7 @@ func heal_satellite(amount: int = 1) -> void:
 	for i in range(amount):
 		if current_health < max_health:
 			current_health += 1
+			SoundBank.play_sfx("player_regen")
 			var spawn_angle: float = satellites.back()["angle_offset"] + 0.5 if satellites.size() > 0 else 0.0
 			satellites.append({
 				"angle_offset": spawn_angle,
@@ -322,6 +322,7 @@ func _spawn_satellite_explosion(world_pos: Vector2) -> void:
 func _trigger_planet_destruction() -> void:
 	if is_destroyed:
 		return
+	SoundBank.play_sfx("player_gameover")
 	is_destroyed = true
 	current_health = 0
 	satellites.clear()

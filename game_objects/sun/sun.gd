@@ -59,6 +59,7 @@ func expand_sun_to_double() -> void:
 
 	active_tween.tween_callback(func() -> void:
 		Events.sun_stage_changed.emit("red_giant", quarter_duration)
+		SoundBank.play_sfx("sun_danger")
 	).set_delay(quarter_duration)
 
 	active_tween.chain().tween_callback(do_supernova)
@@ -68,7 +69,7 @@ func do_supernova() -> void:
 		active_tween.kill()
 
 	Events.sun_stage_changed.emit("collapse", collapse_duration)
-
+	SoundBank.play_sfx("sun_collapse")
 	var burn_gold := Color(0.914, 0.761, 0.0, 1.0)
 	active_tween = create_tween()
 
@@ -108,6 +109,7 @@ func do_supernova() -> void:
 		sun_sprite.visible = false
 		collision_shape.set_deferred("disabled", true)
 		GameManager.do_camera_shake(5.0, 5)
+		SoundBank.play_sfx("supernova")
 	).set_delay(0.15)
 
 	# Plunge system into darkness as the remnant fades out (at 50% progress)

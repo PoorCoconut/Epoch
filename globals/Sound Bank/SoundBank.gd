@@ -2,7 +2,34 @@ extends Node
 
 #Store sound effects here...
 var sfx_dict : Dictionary = {
-	"test_sfx" : preload("res://sound/sfx/sfx_example.mp3")
+	#Sun Stuff
+	"flare_attack" : preload("uid://dnjw5hnt8ui7i"),
+	"flare_warning" : preload("uid://hkwd0ba52k2"),
+	
+	"laser_attack" : preload("uid://blwlm8vr76dnn"),
+	"laser_charge" : preload("uid://b3g1kyxjd0g14"),
+	
+	"sun_collapse" : preload("uid://boir8cr5f3t3t"),
+	"sun_danger" : preload("uid://do7fhm1f8aiju"),
+	"supernova" : preload("uid://jh7dtusmdb2v"),
+	
+	#Player Stuff
+	"player_gameover" : preload("uid://dr3c2d3ax1wwe"),
+	"player_hit" : preload("uid://bfvartbw3u1dt"),
+	"player_regen" : preload("uid://dwj0slba5ot18"),
+	
+	#Asteroids/Comets/Shrapnel
+	"rock1" : preload("uid://cw01myvwduc2h"),
+	"rock2" : preload("uid://g8aqydl18uog"),
+	"rock3" : preload("uid://neipxek4h5k0"),
+	
+	#UI Stuff
+	"ui_close" : preload("uid://dska8ccr0yjg8"),
+	"ui_interact1" : preload("uid://ci30xapvqcy3b"),
+	"ui_interact2" : preload("uid://bshr6g1b55jc8"),
+	"ui_open" : preload("uid://bkwsi2grtalq"),
+	"ui_play" : preload("uid://hldydu11vq1r"),
+	"ui_reset" : preload("uid://bniun1nmx1phs")
 }
 
 #Here is an example:

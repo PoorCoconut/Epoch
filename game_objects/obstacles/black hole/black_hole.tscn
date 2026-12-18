@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://dub4l23l8ft1b" path="res://vfx/shaders/black_hole.gdshader" id="1_5sl75"]
 [ext_resource type="Script" uid="uid://ck0jky8hrqjbr" path="res://game_objects/obstacles/black hole/black_hole.gd" id="1_7wui1"]
 [ext_resource type="PackedScene" uid="uid://bm3ypmhkcb7w6" path="res://systems/GravityPullComponent/gravity_pull_component.tscn" id="2_m6jrd"]
+[ext_resource type="AudioStream" uid="uid://dgaa7s2vusndk" path="res://sound/sfx/amb_blackhole.mp3" id="4_7fl6y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qg8pw"]
 shader = ExtResource("1_5sl75")
@@ -16,7 +17,6 @@ radius = 14.035668
 [node name="BlackHole" type="Area2D" unique_id=363533633]
 collision_layer = 2
 script = ExtResource("1_7wui1")
-player_drag_strength = 10.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1354922754]
 material = SubResource("ShaderMaterial_qg8pw")
@@ -32,3 +32,10 @@ max_range = 150.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1813002017]
 shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="BlackHoleAmb" type="AudioStreamPlayer2D" parent="." unique_id=2061420074]
+stream = ExtResource("4_7fl6y")
+autoplay = true
+max_distance = 128.0
+attenuation = 2.8284273
+bus = &"SFX"

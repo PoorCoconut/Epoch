@@ -1,7 +1,7 @@
 extends Node2D
 class_name SolarFlare
 
-@export var telegraph_duration: float = 2.8
+@export var telegraph_duration: float = 2
 @export var wave_speed: float = 140.0
 @export var max_radius: float = 150.0          # Stops shortly past the orbit ring
 @export var min_cone_half_angle: float = 0.25  # ~29 deg total
@@ -22,6 +22,7 @@ var _hit_player: bool = false
 @onready var flare_sprite: ColorRect = $FlareSprite
 
 func _ready() -> void:
+	SoundBank.play_sfx("flare_warning")
 	if flare_sprite and flare_sprite.material is ShaderMaterial:
 		flare_sprite.material = flare_sprite.material.duplicate()
 		_apply_shader_params()
@@ -72,6 +73,7 @@ func _physics_process(delta: float) -> void:
 			mat.set_shader_parameter("progress", 0.0)
 		if _elapsed >= telegraph_duration:
 			_firing = true
+			SoundBank.play_sfx("flare_attack")
 	else:
 		_wave_radius += wave_speed * delta
 		var prog: float = clamp(_wave_radius / max_radius, 0.0, 1.0)

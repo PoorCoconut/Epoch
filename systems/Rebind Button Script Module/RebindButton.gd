@@ -28,6 +28,11 @@ func _ready() -> void:
 	SettingsManager.keybinds_updated.connect(update_button_text)
 
 func _pressed() -> void:
+	var rng := randi_range(1,2)
+	if rng == 1:
+		SoundBank.play_sfx("ui_interact1")
+	else:
+		SoundBank.play_sfx("ui_interact2")
 	is_listening = true
 	text = "Press any key..."
 
@@ -44,6 +49,12 @@ func _input(event: InputEvent) -> void:
 		SettingsManager.update_keybind(action_name, bind_index, event)
 		is_listening = false
 		get_viewport().set_input_as_handled()
+		
+		var rng := randi_range(1,2)
+		if rng == 1:
+			SoundBank.play_sfx("ui_interact1")
+		else:
+			SoundBank.play_sfx("ui_interact2")
 
 func update_button_text() -> void:
 	if action_name == "":

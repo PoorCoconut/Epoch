@@ -1,8 +1,8 @@
 extends Node2D
 class_name DeathLaser
 
-@export var track_duration: float = 1.6   # Follows Player angle
-@export var lock_duration: float = 0.65   # Freezes in place before firing (dodge window!)
+@export var track_duration: float = 3.5   # 3.5 + 0.78 = 4.28s (matches laser_charge SFX)
+@export var lock_duration: float = 0.78   # Freezes in place before firing (dodge window!)
 @export var beam_duration: float = 0.28   # Active kill beam
 @export var beam_length: float = 520.0
 @export var beam_half_width: float = 10.0
@@ -16,6 +16,9 @@ var _elapsed: float = 0.0
 var _state: String = "track" # "track" -> "lock" -> "fire"
 var _hit_player: bool = false
 
+func _ready() -> void:
+	SoundBank.play_sfx("laser_charge")
+
 func setup(sun: Node2D, outer_planet: Node2D, player: Player) -> void:
 	sun_node = sun
 	gas_giant_node = outer_planet
@@ -27,9 +30,7 @@ func setup(sun: Node2D, outer_planet: Node2D, player: Player) -> void:
 func _physics_process(delta: float) -> void:
 	if sun_node:
 		global_position = sun_node.global_position
-
 	_elapsed += delta
-
 	match _state:
 		"track":
 			if player_node and not player_node.is_destroyed:
@@ -42,12 +43,12 @@ func _physics_process(delta: float) -> void:
 			if _elapsed >= lock_duration:
 				_elapsed = 0.0
 				_state = "fire"
+				SoundBank.play_sfx("laser_attack")
 				GameManager.do_camera_shake(2.5, 0.25)
 		"fire":
 			_check_beam_hit()
 			if _elapsed >= beam_duration:
 				queue_free()
-
 	queue_redraw()
 
 func _check_beam_hit() -> void:

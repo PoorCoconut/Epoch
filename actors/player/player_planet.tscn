@@ -56,3 +56,6 @@ texture = ExtResource("4_3tq7s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1346470349]
 shape = SubResource("CircleShape2D_4kxuq")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1960052432]
+current = true

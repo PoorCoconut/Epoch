@@ -123,6 +123,13 @@ func _pop_out_and_free(duration: float = 0.18) -> void:
 	_despawning = true
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
+	var rng = randi_range(1,3)
+	if rng == 1:
+		SoundBank.play_sfx("rock1")
+	elif rng == 2:
+		SoundBank.play_sfx("rock2")
+	else:
+		SoundBank.play_sfx("rock3")
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tw.tween_property(self, "scale", Vector2.ZERO, duration)
 	tw.tween_callback(queue_free)

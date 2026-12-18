@@ -12,6 +12,7 @@ var _despawning: bool = false
 var _base_scale: Vector2 = Vector2.ONE
 
 func _ready() -> void:
+	$BlackHoleAmb.pitch_scale = randf_range(0.85, 1.2)
 	_pop_in(0.45)
 
 func setup(start_pos: Vector2, vel: Vector2, player: Player) -> void:
@@ -52,4 +53,5 @@ func _pop_out_and_free(duration: float = 0.35) -> void:
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tw.tween_property(self, "scale", Vector2.ZERO, duration)
 	tw.tween_property(self, "player_drag_strength", 0.0, duration)
+	tw.tween_property($BlackHoleAmb, "pitch_scale", 0.01, duration)
 	tw.chain().tween_callback(queue_free)
