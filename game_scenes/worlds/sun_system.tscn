@@ -967,6 +967,7 @@ libraries/ = SubResource("AnimationLibrary_k3rqg")
 
 [node name="OtherSun" parent="." unique_id=1618826285 instance=ExtResource("1_whbbs")]
 position = Vector2(320, 180)
+expansion_duration = 100000000.0
 
 [node name="SunSprite" parent="OtherSun" index="0" unique_id=104765609]
 material = SubResource("ShaderMaterial_hdkyx")
