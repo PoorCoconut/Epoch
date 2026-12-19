@@ -7,7 +7,7 @@ content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
 content_margin_bottom = 20.0
-bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.9098039)
+bg_color = Color(0.05490196, 0.03137255, 0.07058824, 0.78431374)
 
 [node name="PauseMenuComponent" type="CanvasLayer" unique_id=547681459]
 process_mode = 3

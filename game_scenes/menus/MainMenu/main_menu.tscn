@@ -158,11 +158,12 @@ shader_parameter/rotation_speed = 0.02
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bues4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqmwn"]
-bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.8627451)
+bg_color = Color(0.05490196, 0.03137255, 0.07058824, 0.8627451)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5njb"]
-bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.8627451)
+bg_color = Color(0.05490196, 0.03137255, 0.07058824, 0.8627451)
 border_width_top = 2
+border_color = Color(0.92941177, 0.654902, 0.17254902, 0.78431374)
 expand_margin_left = 5.0
 expand_margin_right = 5.0
 
