@@ -6,5 +6,4 @@
 script = ExtResource("1_xqoid")
 code_name = "bullet"
 sequence = Array[String](["move_left", "move_left", "move_right", "move_right", "move_left", "move_right", "pause"])
-single_use = true
 metadata/_custom_type_script = "uid://rs60b3fygs8g"
