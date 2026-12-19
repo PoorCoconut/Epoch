@@ -137,6 +137,20 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "RESUME"
 
+[node name="ModeHints" type="Label" parent="Control" unique_id=1222898328]
+modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 0
+offset_left = 182.0
+offset_top = 313.0
+offset_right = 477.0
+offset_bottom = 367.0
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 12
+text = "LLRRLR Pause - Bullet Hell Mode
+LLLRRRLLL Pause - God Mode
+RRLLRL Pause - Hard Mode"
+horizontal_alignment = 1
+
 [connection signal="value_changed" from="Control/MarginContainer/PanelContainer/VBoxContainer/MasterVolume/VolMasterSlider" to="." method="_on_vol_master_slider_value_changed"]
 [connection signal="value_changed" from="Control/MarginContainer/PanelContainer/VBoxContainer/MusicVolume/VolMusicSlider" to="." method="_on_vol_music_slider_value_changed"]
 [connection signal="value_changed" from="Control/MarginContainer/PanelContainer/VBoxContainer/SFXVolume/VolSFXSlider" to="." method="_on_vol_sfx_slider_value_changed"]
