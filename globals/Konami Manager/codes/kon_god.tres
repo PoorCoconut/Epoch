@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KonamiCode" format=3 uid="uid://cafbob8abkpb1"]
+
+[ext_resource type="Script" uid="uid://rs60b3fygs8g" path="res://globals/Konami Manager/konami_code.gd" id="1_68a2w"]
+
+[resource]
+script = ExtResource("1_68a2w")
+code_name = "god"
+sequence = Array[String](["move_left", "move_left", "move_left", "move_right", "move_right", "move_right", "move_left", "move_left", "move_left", "pause"])
+metadata/_custom_type_script = "uid://rs60b3fygs8g"

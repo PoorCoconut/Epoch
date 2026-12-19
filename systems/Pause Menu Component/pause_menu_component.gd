@@ -8,6 +8,10 @@ class_name PauseMenuComponent
 @onready var button_menu: Button = %MenuButton
 @onready var button_back: Button = %BackButton
 
+@onready var god_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/GodModeEnabled
+@onready var hard_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/HardModeEnabled
+@onready var bullet_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/BulletHellModeEnabled
+
 @export_file("*.tscn") var menu_path : String
 
 # --- AUDIO MUFFLE VARIABLES ---
@@ -17,6 +21,9 @@ var muffle_tween : Tween
 
 func _ready() -> void:
 	self.hide()
+	god_mode_label.hide()
+	hard_mode_label.hide()
+	bullet_mode_label.hide()
 	
 	vol_master_slider.value = SettingsManager.master_vol
 	vol_music_slider.value = SettingsManager.music_vol
@@ -96,3 +103,8 @@ func _on_menu_button_pressed() -> void:
 
 func _on_back_button_pressed() -> void:
 	hide_menu()
+
+func update_mode_labels() -> void:
+	god_mode_label.visible = GameManager.active_modes["god"]
+	hard_mode_label.visible = GameManager.active_modes["hard"]
+	bullet_mode_label.visible = GameManager.active_modes["bullet"]

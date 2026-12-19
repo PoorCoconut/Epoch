@@ -207,6 +207,19 @@ text = "Healed :"
 layout_mode = 2
 text = "X CITIES"
 
+[node name="Gamemode" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=190806714]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Gamemodes" type="Label" parent="MarginContainer/VBoxContainer/Gamemode" unique_id=986008722]
+layout_mode = 2
+text = "Current Gamemodes :"
+
+[node name="PlayerModes" type="Label" parent="MarginContainer/VBoxContainer/Gamemode" unique_id=598562347]
+layout_mode = 2
+text = "Normal mode"
+
 [node name="PressAnyContinue" type="Label" parent="MarginContainer/VBoxContainer" unique_id=644552692]
 layout_mode = 2
 size_flags_vertical = 10

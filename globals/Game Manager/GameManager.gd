@@ -18,9 +18,17 @@ var run_stats: Dictionary = {
 	"cities_healed": 0,
 }
 
+var active_modes: Dictionary = {
+	"god": false,
+	"bullet": false,
+	"hard": false,
+}
+
 func reset_stats() -> void:
 	for key in run_stats:
 		run_stats[key] = 0.0 if key == "time" else 0
+	for key in active_modes:
+		active_modes[key] = false
 
 func record_hit(source: String) -> void:
 	run_stats["total_hits"] += 1
@@ -73,6 +81,8 @@ func do_camera_shake(intensity:float, time:float):
 		camera_tween.tween_method(camera.startCameraShake, intensity, 1.0, time)
 		camera.startCameraShake(intensity)
 		await get_tree().create_timer(time).timeout
+		if camera == null:
+			return
 		camera.resetCameraOffset()
 
 func move_camera_to_player(player_pos : Vector2):

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dtj3a6fh47yac" path="res://game_scenes/worlds/sun_system.gd" id="1_m2a3j"]
 [ext_resource type="PackedScene" uid="uid://dwbj6e53cy77u" path="res://game_objects/sun/sun.tscn" id="1_whbbs"]
 [ext_resource type="Shader" uid="uid://djk1tp5w2qf6f" path="res://vfx/shaders/space_black.gdshader" id="2_0d5cq"]
+[ext_resource type="Script" uid="uid://b3d1752tlq4qw" path="res://game_scenes/worlds/konami_catcher.gd" id="2_hdkyx"]
 [ext_resource type="PackedScene" uid="uid://c2k4x4lh15vpw" path="res://systems/Obstacle Spawner/obstacle_spawner.tscn" id="2_q6u3w"]
 [ext_resource type="PackedScene" uid="uid://cf4knj0k2ihyf" path="res://actors/player/player_planet.tscn" id="2_ubpj4"]
 [ext_resource type="PackedScene" uid="uid://btbcu7i2ahwq5" path="res://systems/HUD/player_hud.tscn" id="2_uhgh7"]
@@ -38,7 +39,7 @@ shader_parameter/stars_on = true
 shader_parameter/stars_flicker = true
 shader_parameter/timeScaleFactor = 0.04
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_bbmhm")
-shader_parameter/colour_muiltiplier = Color(0.4503752, 0.911878, 0.9999998, 1)
+shader_parameter/colour_muiltiplier = Color(0.4509804, 0.9137255, 1, 1)
 shader_parameter/colour_muiltiplier2 = Color(0.47128284, 0.32918724, 0.6341113, 1)
 shader_parameter/brightness = 1.2
 shader_parameter/clouds_resolution = 14.8350007046625
@@ -730,6 +731,14 @@ bg_color = Color(0, 0, 0, 0.72156864)
 script = ExtResource("1_m2a3j")
 menu_path = "uid://camlgx74mlna4"
 stats_path = "uid://dddlprenx42en"
+
+[node name="KonamiCatcher" type="Node" parent="." unique_id=250135193 node_paths=PackedStringArray("player", "obs_spawn", "background", "pause_menu")]
+process_mode = 3
+script = ExtResource("2_hdkyx")
+player = NodePath("../PlayerPlanet")
+obs_spawn = NodePath("../ObstacleSpawner")
+background = NodePath("../BackgroundStuff/DeepSpaceBG")
+pause_menu = NodePath("../PauseMenuComponent")
 
 [node name="ObstacleSpawner" parent="." unique_id=701393502 node_paths=PackedStringArray("sun_node", "gas_giant_node", "player_node") instance=ExtResource("2_q6u3w")]
 sun_node = NodePath("../Sun")

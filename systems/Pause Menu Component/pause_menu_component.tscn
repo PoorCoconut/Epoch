@@ -99,6 +99,18 @@ size_flags_vertical = 4
 max_value = 2.0
 step = 0.1
 
+[node name="GodModeEnabled" type="Label" parent="Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=793519821]
+layout_mode = 2
+text = "GODMODE ENABLED"
+
+[node name="HardModeEnabled" type="Label" parent="Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=2085189638]
+layout_mode = 2
+text = "HARDMODE ENABLED"
+
+[node name="BulletHellModeEnabled" type="Label" parent="Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=1553750401]
+layout_mode = 2
+text = "BULLET HELL MODE ENABLED"
+
 [node name="Stretcher" type="Control" parent="Control/MarginContainer/PanelContainer/VBoxContainer" unique_id=2072005496]
 layout_mode = 2
 size_flags_vertical = 3

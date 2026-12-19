@@ -42,6 +42,7 @@ func _check_code(code: KonamiCode, event: InputEvent) -> void:
 				code.used_up = true
 			code_entered.emit(code.code_name)
 			# Here is where you will play your konami code sfx
+			SoundBank.play_sfx("player_gameover")
 			_progress[code] = 0
 	else:
 		if event.is_action_pressed(code.sequence[0]):

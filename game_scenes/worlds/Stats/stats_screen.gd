@@ -11,6 +11,7 @@ extends Control
 @onready var player_ray_hit: Label = $MarginContainer/VBoxContainer/HitStat5/PlayerRayHit
 @onready var player_flare_hit: Label = $MarginContainer/VBoxContainer/HitStat6/PlayerFlareHit
 @onready var player_healed: Label = $MarginContainer/VBoxContainer/HealedStat/PlayerHealed
+@onready var player_modes: Label = $MarginContainer/VBoxContainer/Gamemode/PlayerModes
 
 var _can_continue: bool = false
 var _leaving: bool = false
@@ -28,7 +29,20 @@ func _ready() -> void:
 	player_ray_hit.text = "%d TIMES" % s["laser_hits"]
 	player_flare_hit.text = "%d TIMES" % s["flare_hits"]
 	player_healed.text = "%d CITIES" % s["cities_healed"]
+	
+	var modes: Array[String] = []
+	if GameManager.active_modes["god"]:
+		modes.append("god")
+	if GameManager.active_modes["bullet"]:
+		modes.append("bullet")
+	if GameManager.active_modes["hard"]:
+		modes.append("hard")
 
+	if modes.is_empty():
+		player_modes.text = "Normal mode"
+	else:
+		player_modes.text = ", ".join(modes) + " mode"
+	
 	await get_tree().create_timer(input_delay).timeout
 	_can_continue = true
 

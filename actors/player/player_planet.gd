@@ -81,6 +81,7 @@ var city_rebuild_timers: Dictionary = {
 
 var is_destroyed: bool = false
 var is_ark_completed: bool = false
+var is_godmode : bool = false
 
 func _ready() -> void:
 	current_orbit_radius = base_orbit_radius
@@ -205,7 +206,7 @@ func take_damage(amount: int = 1, destroy_city: bool = false) -> void:
 	SoundBank.play_sfx("player_hit")
 	GameManager.do_camera_shake(3, 0.5)
 	
-	if is_in_menu or is_destroyed or is_ark_completed:
+	if is_in_menu or is_destroyed or is_ark_completed or is_godmode:
 		return
 	
 	current_health = max(0, current_health - amount)
