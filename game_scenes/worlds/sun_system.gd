@@ -78,16 +78,15 @@ func _on_button_pressed() -> void:
 			_loading_next = true
 			GameManager.load_next_level(stats_path)
 		return
-
 	# Inject a synthetic "pause" action so mobile taps trigger the Konami manager
 	var pause_event := InputEventAction.new()
 	pause_event.action = "pause"
 	pause_event.pressed = true
+	
 	Input.parse_input_event(pause_event)
-
 	var pause_release := InputEventAction.new()
 	pause_release.action = "pause"
 	pause_release.pressed = false
 	Input.parse_input_event(pause_release)
-
-	pause_menu_component.show_menu()
+	
+	#pause_menu_component.show_menu()
