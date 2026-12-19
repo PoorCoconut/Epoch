@@ -1,0 +1,104 @@
+name: Build and Publish to Itch.io
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+env:
+  GODOT_VERSION: 4.7.stable
+  EXPORT_NAME: epoch
+  ITCHIO_USERNAME: poorcoco
+  ITCHIO_GAME: epoch # Replace with your exact Itch.io game URL slug
+
+jobs:
+  export-web:
+    name: Export Web (HTML5)
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Export Templates
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
+          mkdir -v -p build/web
+
+      - name: Export Web Build
+        run: godot --headless --verbose --export-release "Web" build/web/index.html
+
+      - name: Publish Web to Itch.io
+        uses: josephbmanley/butler-publish-itchio-action@v1.0.3
+        env:
+          BUTLER_CREDENTIALS: ${{ secrets.BUTLER_API_KEY }}
+          CHANNEL: html5
+          ITCH_GAME: ${{ env.ITCHIO_GAME }}
+          ITCH_USER: ${{ env.ITCHIO_USERNAME }}
+          PACKAGE: build/web
+
+  export-windows:
+    name: Export Windows Desktop
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Export Templates
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
+          mkdir -v -p build/windows
+
+      - name: Export Windows Build
+        run: godot --headless --verbose --export-release "Windows Desktop" build/windows/${{ env.EXPORT_NAME }}.exe
+
+      - name: Publish Windows to Itch.io
+        uses: josephbmanley/butler-publish-itchio-action@v1.0.3
+        env:
+          BUTLER_CREDENTIALS: ${{ secrets.BUTLER_API_KEY }}
+          CHANNEL: windows
+          ITCH_GAME: ${{ env.ITCHIO_GAME }}
+          ITCH_USER: ${{ env.ITCHIO_USERNAME }}
+          PACKAGE: build/windows
+
+  export-android:
+    name: Export Android (APK)
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Export Templates
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates/
+          mv /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
+          mkdir -v -p build/android
+
+      - name: Export Debug APK
+        run: godot --headless --verbose --export-debug "Android" build/android/${{ env.EXPORT_NAME }}.apk
+
+      - name: Publish Android APK to Itch.io
+        uses: josephbmanley/butler-publish-itchio-action@v1.0.3
+        env:
+          BUTLER_CREDENTIALS: ${{ secrets.BUTLER_API_KEY }}
+          CHANNEL: android
+          ITCH_GAME: ${{ env.ITCHIO_GAME }}
+          ITCH_USER: ${{ env.ITCHIO_USERNAME }}
+          PACKAGE: build/android/${{ env.EXPORT_NAME }}.apk
