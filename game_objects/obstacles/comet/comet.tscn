@@ -4,12 +4,14 @@
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_yk4ov"]
 [ext_resource type="PackedScene" uid="uid://depdp5g8qy1y" path="res://systems/Trail Component/trail.tscn" id="2_6i0hq"]
 [ext_resource type="PackedScene" uid="uid://bg0dyk8r1rpci" path="res://vfx/particles/Explosion/Small/small_explosion.tscn" id="2_rlnum"]
+[ext_resource type="PackedScene" uid="uid://k2v4krm36ifb" path="res://vfx/particles/Explosion/Rocky/rocky_explosion.tscn" id="3_pwcs6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
 shader = ExtResource("1_yk4ov")
 shader_parameter/pixel_scale = 16.0
 shader_parameter/surface_radius = 0.36
 shader_parameter/atmosphere_radius = 0.43200002052
+shader_parameter/opacity = 1.0
 shader_parameter/ocean_color = Color(0.02334384, 0.1411627, 0.1538561, 1)
 shader_parameter/land_color = Color(0.13976353, 0.2169188, 0.26072538, 1)
 shader_parameter/cloud_color = Color(0.16670725, 0.49361694, 0.5725659, 1)
@@ -34,6 +36,7 @@ collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_v1g4j")
 small_explosion_scene = ExtResource("2_rlnum")
+rocky_explosion_scene = ExtResource("3_pwcs6")
 
 [node name="Sprite" type="ColorRect" parent="." unique_id=1236459319]
 material = SubResource("ShaderMaterial_4kxuq")

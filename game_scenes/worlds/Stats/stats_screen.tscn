@@ -110,7 +110,7 @@ theme_override_constants/separation = 8
 
 [node name="Time" type="Label" parent="MarginContainer/VBoxContainer/TimeStat" unique_id=1814927290]
 layout_mode = 2
-text = "Beaten in :"
+text = "Play Time :"
 
 [node name="PlayerTime" type="Label" parent="MarginContainer/VBoxContainer/TimeStat" unique_id=1492220365]
 layout_mode = 2

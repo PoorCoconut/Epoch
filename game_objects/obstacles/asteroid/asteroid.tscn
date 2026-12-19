@@ -3,12 +3,14 @@
 [ext_resource type="Script" uid="uid://b2d4gunmn1eg0" path="res://game_objects/obstacles/asteroid/asteroid.gd" id="1_phr21"]
 [ext_resource type="PackedScene" uid="uid://hsefjfdtt1nw" path="res://game_objects/obstacles/shrapnel/shrapnel.tscn" id="2_e5s82"]
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="3_6no6u"]
+[ext_resource type="PackedScene" uid="uid://k2v4krm36ifb" path="res://vfx/particles/Explosion/Rocky/rocky_explosion.tscn" id="3_a2sts"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e5s82"]
 shader = ExtResource("3_6no6u")
 shader_parameter/pixel_scale = 32.0
 shader_parameter/surface_radius = 0.3850000182875
 shader_parameter/atmosphere_radius = 0.462000021945
+shader_parameter/opacity = 1.0
 shader_parameter/ocean_color = Color(0.55250466, 0.511675, 0.49721235, 1)
 shader_parameter/land_color = Color(0.38116387, 0.382829, 0.37523833, 1)
 shader_parameter/cloud_color = Color(0.95, 0.94, 0.9, 1)
@@ -31,6 +33,7 @@ radius = 11.0
 [node name="Asteroid" type="Area2D" unique_id=1706491682]
 script = ExtResource("1_phr21")
 shrapnel_scene = ExtResource("2_e5s82")
+rocky_explosion_scene = ExtResource("3_a2sts")
 
 [node name="AsteroidSprite" type="ColorRect" parent="." unique_id=1690535306]
 material = SubResource("ShaderMaterial_e5s82")

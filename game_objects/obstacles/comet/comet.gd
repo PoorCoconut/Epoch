@@ -6,6 +6,7 @@ class_name Comet
 @export var lifetime: float = 16.0
 @export var gravity_multiplier: float = 1.0
 @export var small_explosion_scene: PackedScene
+@export var rocky_explosion_scene : PackedScene
 @export var _sun_node: Node2D
 var velocity: Vector2 = Vector2.ZERO
 var _age: float = 0.0
@@ -114,6 +115,10 @@ func _pop_out_and_free(duration: float = 0.18) -> void:
 	_despawning = true
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
+	if rocky_explosion_scene:
+		var boom := rocky_explosion_scene.instantiate() as Node2D
+		boom.global_position = global_position
+		get_parent().add_child(boom)
 	var rng = randi_range(1,3)
 	if rng == 1:
 		SoundBank.play_sfx("rock1")

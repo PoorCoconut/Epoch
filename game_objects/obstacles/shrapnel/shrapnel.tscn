@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://creo7od1orb51" path="res://game_objects/obstacles/comet/comet.gd" id="1_er1m2"]
 [ext_resource type="Shader" uid="uid://dd3oojlwfo6dh" path="res://vfx/shaders/planet.gdshader" id="1_kl520"]
+[ext_resource type="PackedScene" uid="uid://bg0dyk8r1rpci" path="res://vfx/particles/Explosion/Small/small_explosion.tscn" id="2_lbqgj"]
 [ext_resource type="PackedScene" uid="uid://depdp5g8qy1y" path="res://systems/Trail Component/trail.tscn" id="2_s5es6"]
+[ext_resource type="PackedScene" uid="uid://k2v4krm36ifb" path="res://vfx/particles/Explosion/Rocky/rocky_explosion.tscn" id="3_kvys8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s5es6"]
 shader = ExtResource("1_kl520")
 shader_parameter/pixel_scale = 8.0
 shader_parameter/surface_radius = 0.3850000182875
 shader_parameter/atmosphere_radius = 0.462000021945
+shader_parameter/opacity = 1.0
 shader_parameter/ocean_color = Color(0.55250466, 0.511675, 0.49721235, 1)
 shader_parameter/land_color = Color(0.38116387, 0.382829, 0.37523833, 1)
 shader_parameter/cloud_color = Color(0.95, 0.94, 0.9, 1)
@@ -31,6 +34,8 @@ radius = 2.0
 [node name="Shrapnel" type="Area2D" unique_id=119734374]
 collision_layer = 2
 script = ExtResource("1_er1m2")
+small_explosion_scene = ExtResource("2_lbqgj")
+rocky_explosion_scene = ExtResource("3_kvys8")
 
 [node name="Sprite" type="ColorRect" parent="." unique_id=1229466664]
 material = SubResource("ShaderMaterial_s5es6")
