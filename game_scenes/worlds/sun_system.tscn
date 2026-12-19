@@ -802,7 +802,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 position = Vector2(320, 180)
 sun_node = NodePath("../Sun")
 base_orbit_speed = 0.1
-ark_build_duration = 120.0
+ark_build_duration = 180.0
 danger_threshold = 0.4
 city_arc_radius = 13.0
 
