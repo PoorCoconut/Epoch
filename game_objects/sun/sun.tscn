@@ -10,6 +10,7 @@ shader = ExtResource("1_1yewg")
 shader_parameter/pixel_scale = 192.0
 shader_parameter/surface_radius = 0.0830000039425
 shader_parameter/atmosphere_radius = 0.15000000037252
+shader_parameter/opacity = 1.0
 shader_parameter/ocean_color = Color(0.9411765, 0.21568628, 0.050980393, 1)
 shader_parameter/land_color = Color(0.9137255, 0.7607843, 0, 1)
 shader_parameter/cloud_color = Color(0.9490196, 0.654902, 0, 1)

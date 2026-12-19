@@ -23,9 +23,21 @@ const MAX_ATMOS_RADIUS: float = 0.45
 @onready var nova_2: ColorRect = $Nova2
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
+var is_frozen: bool = false
+
+var _start_ocean: Color
+var _start_land: Color
+var _start_cloud: Color
+var _start_atmos: Color
+
 var active_tween: Tween
 
 func _ready() -> void:
+	_start_ocean = sun_sprite.material.get_shader_parameter("ocean_color")
+	_start_land = sun_sprite.material.get_shader_parameter("land_color")
+	_start_cloud = sun_sprite.material.get_shader_parameter("cloud_color")
+	_start_atmos = sun_sprite.material.get_shader_parameter("atmosphere_color")
+	
 	sun_sprite.material.set_shader_parameter("pixel_scale", 192)
 	sun_sprite.material.set_shader_parameter("surface_radius", START_SURFACE_RADIUS)
 	sun_sprite.material.set_shader_parameter("atmosphere_radius", START_ATMOS_RADIUS)
@@ -63,6 +75,29 @@ func expand_sun_to_double() -> void:
 	).set_delay(quarter_duration)
 
 	active_tween.chain().tween_callback(do_supernova)
+
+func halt_for_victory() -> void:
+	is_frozen = true
+	if active_tween and active_tween.is_valid():
+		active_tween.kill()
+
+	# Hide any active supernova blast
+	nova_1.visible = false
+	nova_2.visible = false
+	nova_1.material.set_shader_parameter("progress", 0.0)
+	nova_2.material.set_shader_parameter("progress", 0.0)
+
+	# Restore sun visibility & starting shader parameters so the planet stays lit
+	sun_sprite.visible = true
+	sun_sprite.material.set_shader_parameter("surface_radius", START_SURFACE_RADIUS)
+	sun_sprite.material.set_shader_parameter("atmosphere_radius", START_ATMOS_RADIUS)
+	sun_sprite.material.set_shader_parameter("ocean_color", _start_ocean)
+	sun_sprite.material.set_shader_parameter("land_color", _start_land)
+	sun_sprite.material.set_shader_parameter("cloud_color", _start_cloud)
+	sun_sprite.material.set_shader_parameter("atmosphere_color", _start_atmos)
+
+	# Disable collision safely
+	collision_shape.set_deferred("disabled", true)
 
 func do_supernova() -> void:
 	if active_tween and active_tween.is_valid():

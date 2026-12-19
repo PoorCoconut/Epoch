@@ -704,6 +704,20 @@ tracks/15/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/16/type = "method"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Sun")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(4.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"halt_for_victory"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hdkyx"]
 _data = {
@@ -764,10 +778,11 @@ _data = {
 &"RESET": SubResource("Animation_r1vfe")
 }
 
-[node name="SunSystem" type="Node2D" unique_id=1670358345]
+[node name="SunSystem" type="Node2D" unique_id=1670358345 node_paths=PackedStringArray("sun")]
 script = ExtResource("1_m2a3j")
 menu_path = "uid://camlgx74mlna4"
 stats_path = "uid://dddlprenx42en"
+sun = NodePath("Sun")
 
 [node name="KonamiCatcher" type="Node" parent="." unique_id=250135193 node_paths=PackedStringArray("player", "obs_spawn", "background", "pause_menu")]
 process_mode = 3

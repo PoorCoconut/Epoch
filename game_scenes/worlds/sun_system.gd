@@ -9,6 +9,8 @@ var game_won : bool= false
 @onready var touch_controls: CanvasLayer = $TouchControls
 @onready var pause_menu_component: PauseMenuComponent = $PauseMenuComponent
 
+@export var sun: Sun
+
 func _ready() -> void:
 	MusicManager.change_music("Epochalypse", "Normal")
 	MusicManager.add_layers(["Pads", "Perc"])
