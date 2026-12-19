@@ -1029,6 +1029,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_78p8g")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_hdkyx")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_bbmhm")
 text = "❚❚"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="visibility_changed" from="PauseMenuComponent" to="." method="_on_pause_menu_component_visibility_changed"]
 [connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]

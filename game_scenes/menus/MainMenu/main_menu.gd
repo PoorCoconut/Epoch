@@ -56,6 +56,18 @@ func _ready() -> void:
 	_set_main_buttons_interactive(true)
 	player_planet.release_to_free_orbit()
 
+func _input(event: InputEvent) -> void:
+	if state != MenuState.CREDITS:
+		return
+
+	var clicked : bool = event is InputEventMouseButton and event.pressed
+	var tapped : bool = event is InputEventScreenTouch and event.pressed
+	var pressed_key : bool = event is InputEventKey and event.pressed and not event.echo
+
+	if clicked or tapped or pressed_key:
+		_return_from_credits()
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
 	# Block all orbital menu navigation while transitioning or inside Settings/Credits
 	if state != MenuState.MAIN:
@@ -68,13 +80,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 		return
 
-	if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
+	if event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
 		_step_selection(1)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
+	elif event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
 		_step_selection(-1)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_accept") and has_engaged_menu and current_index != -1:
+	elif event.is_action_pressed("continue") and has_engaged_menu and current_index != -1:
 		buttons[current_index].pressed.emit()
 		get_viewport().set_input_as_handled()
 

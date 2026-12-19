@@ -142,7 +142,7 @@ func _update_orbital_position() -> void:
 	global_position = center + Vector2.RIGHT.rotated(orbit_angle) * current_orbit_radius
 
 func _update_cities_and_ark(delta: float) -> void:
-	if not sun_node or is_in_menu or is_destroyed:
+	if not sun_node or is_in_menu or is_destroyed or is_ark_completed:
 		return
 		
 	var to_sun: Vector2 = (sun_node.global_position - global_position).normalized()
@@ -202,12 +202,12 @@ func _rebuild_city(city_name: String) -> void:
 	GameManager.record_city_healed()
 
 func take_damage(amount: int = 1, destroy_city: bool = false) -> void:
-	GameManager.do_camera_shake(3, 0.5)
 	SoundBank.play_sfx("player_hit")
+	GameManager.do_camera_shake(3, 0.5)
 	
-	if is_in_menu or is_destroyed:
+	if is_in_menu or is_destroyed or is_ark_completed:
 		return
-		
+	
 	current_health = max(0, current_health - amount)
 	for i in range(amount):
 		if satellites.size() > 0:
@@ -324,7 +324,7 @@ func _spawn_satellite_explosion(world_pos: Vector2) -> void:
 	get_parent().add_child(boom)
 
 func _trigger_planet_destruction() -> void:
-	if is_destroyed:
+	if is_destroyed or is_ark_completed:
 		return
 	SoundBank.play_sfx("player_gameover")
 	is_destroyed = true

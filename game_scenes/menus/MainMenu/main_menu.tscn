@@ -158,15 +158,38 @@ shader_parameter/rotation_speed = 0.02
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bues4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqmwn"]
-bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.8627451)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5njb"]
-bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.8627451)
 border_width_top = 2
 expand_margin_left = 5.0
 expand_margin_right = 5.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3phpx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rl4ky"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2mx5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bues4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_detail = 5
 
 [node name="MainMenu" type="Control" unique_id=804645915]
 layout_mode = 3
@@ -587,44 +610,6 @@ theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
 columns = 3
 
-[node name="MoveUp" type="Label" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=859166879]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Move Up"
-
-[node name="PrimaryUp" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1699442633]
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_c5njb")
-action_name = "move_up"
-
-[node name="SecondaryUp" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=46931305]
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_c5njb")
-action_name = "move_up"
-bind_index = 1
-allow_keyboard = false
-allow_mouse = false
-allow_joypad = false
-
-[node name="MoveDown" type="Label" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=857840880]
-layout_mode = 2
-text = "Move Down"
-
-[node name="PrimaryDown" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1375409190]
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_c5njb")
-action_name = "move_down"
-
-[node name="SecondaryDown" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=243850710]
-layout_mode = 2
-size_flags_horizontal = 3
-script = ExtResource("2_c5njb")
-action_name = "move_down"
-bind_index = 1
-
 [node name="MoveLeft" type="Label" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1026560865]
 layout_mode = 2
 text = "Move Left"
@@ -659,6 +644,40 @@ script = ExtResource("2_c5njb")
 action_name = "move_right"
 bind_index = 1
 
+[node name="Pause" type="Label" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1039870213]
+layout_mode = 2
+text = "Pause"
+
+[node name="PrimaryPause" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1440343247]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_c5njb")
+action_name = "pause"
+
+[node name="SecondaryPause" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=2031987730]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_c5njb")
+action_name = "pause"
+bind_index = 1
+
+[node name="Interact" type="Label" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1001060592]
+layout_mode = 2
+text = "Interact"
+
+[node name="PrimaryInteract" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=81679865]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_c5njb")
+action_name = "continue"
+
+[node name="SecondaryInteract" type="Button" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer/ScrollContainer/RebindContainer" unique_id=1662755119]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_c5njb")
+action_name = "continue"
+bind_index = 1
+
 [node name="Control" type="Control" parent="SettingsContainer/SettingsTabs/ControlsSettings/VBoxContainer" unique_id=1931820873]
 layout_mode = 2
 
@@ -677,11 +696,14 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -50.0
-offset_bottom = 28.0
+offset_left = -54.0
+offset_bottom = 24.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_rl4ky")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i2mx5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bues4")
 text = "BACK"
 
 [connection signal="pressed" from="Button_Play" to="." method="_on_button_play_pressed"]

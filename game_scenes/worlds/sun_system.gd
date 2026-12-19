@@ -32,9 +32,11 @@ func _react_to_sun_stage(stage: String, _duration: float) -> void:
 
 
 func _on_player_planet_ark_completed() -> void:
+	touch_controls.visible = false
 	ark_warp_animation.play("win")
 
 func _on_player_planet_planet_destroyed() -> void:
+	touch_controls.visible = false
 	MusicManager.change_music("Epochalypse", "Pads", 10.0)
 	game_over_anim.play("gameover")
 
@@ -44,7 +46,7 @@ func _on_player_planet_city_lost(_city_name: String) -> void:
 
 var _loading_next: bool = false
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if _loading_next:
 		return
 	if not (game_won or resettable):
@@ -52,8 +54,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var is_key: bool = event is InputEventKey and event.pressed and not event.echo
 	var is_click: bool = event is InputEventMouseButton and event.pressed
-	if is_key or is_click:
+	var is_touch: bool = event is InputEventScreenTouch and event.pressed
+	if is_key or is_click or is_touch:
 		_loading_next = true
+		get_viewport().set_input_as_handled()
 		GameManager.load_next_level(stats_path)
 
 
@@ -65,8 +69,13 @@ func _on_ark_warp_animation_animation_finished(_anim_name: StringName) -> void:
 
 
 func _on_pause_menu_component_visibility_changed() -> void:
-	touch_controls.visible = not pause_menu_component.visible
-
+	if not (game_won or resettable):
+		touch_controls.visible = not pause_menu_component.visible
 
 func _on_button_pressed() -> void:
+	if game_won or resettable:
+		if not _loading_next:
+			_loading_next = true
+			GameManager.load_next_level(stats_path)
+		return
 	pause_menu_component.show_menu()
