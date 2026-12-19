@@ -727,6 +727,43 @@ bg_color = Color(0, 0, 0, 0.72156864)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bbmhm"]
 
+[sub_resource type="Animation" id="Animation_hdkyx"]
+resource_name = "FADE_OUT_TUT"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_r1vfe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r1vfe"]
+_data = {
+&"FADE_OUT_TUT": SubResource("Animation_hdkyx"),
+&"RESET": SubResource("Animation_r1vfe")
+}
+
 [node name="SunSystem" type="Node2D" unique_id=1670358345]
 script = ExtResource("1_m2a3j")
 menu_path = "uid://camlgx74mlna4"
@@ -1039,6 +1076,40 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_hdkyx")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_bbmhm")
 text = "❚❚"
 metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1273885784]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(82, 145)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D" unique_id=1626499841]
+offset_left = -82.0
+offset_top = -17.0
+offset_right = 110.0
+offset_bottom = 111.0
+bbcode_enabled = true
+text = "LEFT SIDE OR
+A / <-
+TO MOVE COUNTER-CLOCKWISE"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Node2D" unique_id=71792797]
+offset_left = 366.0
+offset_top = -17.0
+offset_right = 558.0
+offset_bottom = 111.0
+bbcode_enabled = true
+text = "RIGHT SIDE OR
+D / ->
+TO MOVE CLOCKWISE"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1272223915]
+libraries/ = SubResource("AnimationLibrary_r1vfe")
+autoplay = &"FADE_OUT_TUT"
 
 [connection signal="visibility_changed" from="PauseMenuComponent" to="." method="_on_pause_menu_component_visibility_changed"]
 [connection signal="ark_completed" from="PlayerPlanet" to="." method="_on_player_planet_ark_completed"]
