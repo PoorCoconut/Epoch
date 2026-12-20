@@ -22,6 +22,7 @@ var active_modes: Dictionary = {
 	"god": false,
 	"bullet": false,
 	"hard": false,
+	"endless": false,
 }
 
 func reset_stats() -> void:

@@ -5,7 +5,8 @@
 [ext_resource type="Resource" uid="uid://c3sx0fdnr66mc" path="res://globals/Konami Manager/codes/kon_bullet.tres" id="3_pvngf"]
 [ext_resource type="Resource" uid="uid://cafbob8abkpb1" path="res://globals/Konami Manager/codes/kon_god.tres" id="4_vgdfb"]
 [ext_resource type="Resource" uid="uid://3quxqw1ru2ho" path="res://globals/Konami Manager/codes/kon_hard.tres" id="5_bk1lx"]
+[ext_resource type="Resource" uid="uid://dlknqs0q7045x" path="res://globals/Konami Manager/codes/kon_endless.tres" id="6_pvngf"]
 
 [node name="KonamiManager" type="Node" unique_id=1739586380]
 script = ExtResource("1_55wjr")
-codes = Array[ExtResource("2_aaqbt")]([ExtResource("3_pvngf"), ExtResource("4_vgdfb"), ExtResource("5_bk1lx")])
+codes = Array[ExtResource("2_aaqbt")]([ExtResource("3_pvngf"), ExtResource("4_vgdfb"), ExtResource("5_bk1lx"), ExtResource("6_pvngf")])

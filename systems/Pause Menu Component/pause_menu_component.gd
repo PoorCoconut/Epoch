@@ -11,6 +11,7 @@ class_name PauseMenuComponent
 @onready var god_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/GodModeEnabled
 @onready var hard_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/HardModeEnabled
 @onready var bullet_mode_label: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/BulletHellModeEnabled
+@onready var endless_mode_enabled: Label = $Control/MarginContainer/PanelContainer/VBoxContainer/EndlessModeEnabled
 
 @export_file("*.tscn") var menu_path : String
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 	god_mode_label.hide()
 	hard_mode_label.hide()
 	bullet_mode_label.hide()
+	endless_mode_enabled.hide()
 	
 	vol_master_slider.value = SettingsManager.master_vol
 	vol_music_slider.value = SettingsManager.music_vol
@@ -108,3 +110,4 @@ func update_mode_labels() -> void:
 	god_mode_label.visible = GameManager.active_modes["god"]
 	hard_mode_label.visible = GameManager.active_modes["hard"]
 	bullet_mode_label.visible = GameManager.active_modes["bullet"]
+	endless_mode_enabled.visible = GameManager.active_modes["endless"]

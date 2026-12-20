@@ -784,13 +784,14 @@ menu_path = "uid://camlgx74mlna4"
 stats_path = "uid://dddlprenx42en"
 sun = NodePath("Sun")
 
-[node name="KonamiCatcher" type="Node" parent="." unique_id=250135193 node_paths=PackedStringArray("player", "obs_spawn", "background", "pause_menu")]
+[node name="KonamiCatcher" type="Node" parent="." unique_id=250135193 node_paths=PackedStringArray("player", "obs_spawn", "background", "pause_menu", "sun")]
 process_mode = 3
 script = ExtResource("2_hdkyx")
 player = NodePath("../PlayerPlanet")
 obs_spawn = NodePath("../ObstacleSpawner")
 background = NodePath("../BackgroundStuff/DeepSpaceBG")
 pause_menu = NodePath("../PauseMenuComponent")
+sun = NodePath("../Sun")
 
 [node name="ObstacleSpawner" parent="." unique_id=701393502 node_paths=PackedStringArray("sun_node", "gas_giant_node", "player_node") instance=ExtResource("2_q6u3w")]
 sun_node = NodePath("../Sun")

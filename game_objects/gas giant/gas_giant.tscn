@@ -9,6 +9,7 @@ shader = ExtResource("1_p8p70")
 shader_parameter/pixel_scale = 48.0
 shader_parameter/surface_radius = 0.44999998807907
 shader_parameter/atmosphere_radius = 0.49999999254932
+shader_parameter/opacity = 1.0
 shader_parameter/ocean_color = Color(1, 0.49924928, 0.67612267, 1)
 shader_parameter/land_color = Color(1, 0.16862746, 0.21568628, 1)
 shader_parameter/cloud_color = Color(0.9953783, 0.8619691, 1, 1)

@@ -5,14 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://bg0dyk8r1rpci" path="res://vfx/particles/Explosion/Small/small_explosion.tscn" id="2_lbqgj"]
 [ext_resource type="PackedScene" uid="uid://depdp5g8qy1y" path="res://systems/Trail Component/trail.tscn" id="2_s5es6"]
 [ext_resource type="PackedScene" uid="uid://k2v4krm36ifb" path="res://vfx/particles/Explosion/Rocky/rocky_explosion.tscn" id="3_kvys8"]
+[ext_resource type="Texture2D" uid="uid://bktdok668uixf" path="res://game_assets/shrapnel_guide.png" id="4_kvys8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s5es6"]
 shader = ExtResource("1_kl520")
-shader_parameter/pixel_scale = 8.0
+shader_parameter/pixel_scale = 10.0
 shader_parameter/surface_radius = 0.3850000182875
 shader_parameter/atmosphere_radius = 0.462000021945
 shader_parameter/opacity = 1.0
-shader_parameter/ocean_color = Color(0.55250466, 0.511675, 0.49721235, 1)
+shader_parameter/ocean_color = Color(0.8565097, 0.8335551, 0.82730496, 1)
 shader_parameter/land_color = Color(0.38116387, 0.382829, 0.37523833, 1)
 shader_parameter/cloud_color = Color(0.95, 0.94, 0.9, 1)
 shader_parameter/atmosphere_color = Color(0.54218996, 0.5155028, 0.5433907, 0.4509804)
@@ -21,7 +22,7 @@ shader_parameter/continent_scale = 2.5
 shader_parameter/land_amount = 0.48
 shader_parameter/seed = 24.0
 shader_parameter/planet_spin_speed = -0.24999997392289997
-shader_parameter/cloud_cover = 0.37999999150624
+shader_parameter/cloud_cover = 0.35
 shader_parameter/cloud_spin_speed = 0.08
 shader_parameter/sun_direction = Vector3(-1, 0, 0.25)
 shader_parameter/shade_steps = 4
@@ -31,18 +32,84 @@ shader_parameter/is_sun = false
 [sub_resource type="CircleShape2D" id="CircleShape2D_6no6u"]
 radius = 2.0
 
+[sub_resource type="Animation" id="Animation_fiim4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5nrn3"]
+resource_name = "star"
+length = 10.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(1.2, 1.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_unfi4"]
+_data = {
+&"RESET": SubResource("Animation_fiim4"),
+&"star": SubResource("Animation_5nrn3")
+}
+
 [node name="Shrapnel" type="Area2D" unique_id=119734374]
 collision_layer = 2
 script = ExtResource("1_er1m2")
 small_explosion_scene = ExtResource("2_lbqgj")
 rocky_explosion_scene = ExtResource("3_kvys8")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2017756014]
+texture = ExtResource("4_kvys8")
+
 [node name="Sprite" type="ColorRect" parent="." unique_id=1229466664]
 material = SubResource("ShaderMaterial_s5es6")
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1505340412]
@@ -50,3 +117,7 @@ shape = SubResource("CircleShape2D_6no6u")
 
 [node name="Trail" parent="." unique_id=1115313834 node_paths=PackedStringArray("target_node") instance=ExtResource("2_s5es6")]
 target_node = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1619042195]
+libraries/ = SubResource("AnimationLibrary_unfi4")
+autoplay = &"star"

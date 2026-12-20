@@ -37,6 +37,8 @@ func _ready() -> void:
 		modes.append("bullet")
 	if GameManager.active_modes["hard"]:
 		modes.append("hard")
+	if GameManager.active_modes["endless"]:
+		modes.append("endless")
 
 	if modes.is_empty():
 		player_modes.text = "Normal mode"

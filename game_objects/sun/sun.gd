@@ -33,6 +33,7 @@ var _start_atmos: Color
 var active_tween: Tween
 
 func _ready() -> void:
+	sun_sprite.material.set_shader_parameter("opacity", 1.0)
 	_start_ocean = sun_sprite.material.get_shader_parameter("ocean_color")
 	_start_land = sun_sprite.material.get_shader_parameter("land_color")
 	_start_cloud = sun_sprite.material.get_shader_parameter("cloud_color")

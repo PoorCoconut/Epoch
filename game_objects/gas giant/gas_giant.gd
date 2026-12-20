@@ -18,6 +18,7 @@ var is_sun_dead: bool = false
 @onready var sprite_mat: ShaderMaterial = $PlanetSprite.material
 
 func _ready() -> void:
+	sprite_mat.set_shader_parameter("opacity", 1.0)
 	current_orbit_radius = base_orbit_radius
 	base_atmos_color = sprite_mat.get_shader_parameter("atmosphere_color")
 	base_shadow_tint = sprite_mat.get_shader_parameter("shadow_tint")

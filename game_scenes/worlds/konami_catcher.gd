@@ -5,6 +5,7 @@ class_name KonamiCatcher
 @export var obs_spawn : ObstacleSpawner
 @export var background : ColorRect
 @export var pause_menu : PauseMenuComponent
+@export var sun : Sun
 
 #73e9ff
 #7854a2
@@ -32,5 +33,14 @@ func _fire_code(code_name : String) -> void:
 			bg_tween.tween_property(background.material, "shader_parameter/colour_muiltiplier", Color(1.0, 0.259, 0.306, 1.0), 1.0)
 			player.heat_rate = 0.25
 			GameManager.active_modes["hard"] = true
+		"endless":
+			bg_tween.tween_property(background.material, "shader_parameter/colour_muiltiplier", Color(0.239, 0.0, 0.373, 1.0), 1.0)
+			MusicManager.add_layers(["Tick"])
+			
+			sun.collapse_duration = 999999999
+			player.ark_build_duration = 999999999
+			obs_spawn.is_endless = true
+			GameManager.active_modes["endless"] = true
+			
 	
 	pause_menu.update_mode_labels()

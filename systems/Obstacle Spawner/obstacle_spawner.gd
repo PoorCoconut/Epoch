@@ -16,11 +16,11 @@ class_name ObstacleSpawner
 @export var black_hole_interval: float = 28.0
 @export var spawn_radius: float = 380.0
 
-
-
 @export var asteroid_interval: float = 11.0
 @export var laser_interval: float = 9.5
 @export var ramp_rate: float = 0.018 # +1.8% faster spawns every second
+
+var is_endless: bool = false
 
 var _asteroid_timer: float = 7.0
 var _laser_timer: float = 10.0
@@ -42,9 +42,18 @@ func _physics_process(delta: float) -> void:
 	if not _active or not player_node or player_node.is_in_menu:
 		return
 
+	_run_time += delta
+	# Normal mode caps at 3.0x chaos (~111s). Endless keeps climbing smoothly.
+	var difficulty_mult: float = (
+		1.0 + _run_time * ramp_rate
+		if is_endless
+		else clamp(1.0 + _run_time * ramp_rate, 1.0, 3.0)
+	)
+	var endless_boost: float = sqrt(difficulty_mult) if is_endless else 1.0
+
 	# 1. Comets spawn throughout the entire run (faster during red_giant)
 	var comet_rate: float = 1.45 if _current_stage == "red_giant" else 1.0
-	_comet_timer -= delta * comet_rate
+	_comet_timer -= delta * comet_rate * endless_boost
 	if _comet_timer <= 0.0:
 		_spawn_comet()
 		_comet_timer = comet_interval * randf_range(0.75, 1.25)
@@ -52,22 +61,19 @@ func _physics_process(delta: float) -> void:
 	# 2. Solar flares only fire while the Sun is alive (especially during red_giant)
 	if _current_stage == "normal" or _current_stage == "red_giant":
 		var flare_rate: float = 1.6 if _current_stage == "red_giant" else 0.7
-		_flare_timer -= delta * flare_rate
+		_flare_timer -= delta * flare_rate * endless_boost
 		if _flare_timer <= 0.0:
 			_spawn_solar_flare()
 			_flare_timer = flare_interval * randf_range(0.8, 1.2)
 
 	# 3. Wandering Black Holes
 	if _current_stage != "supernova":
-		_bh_timer -= delta
+		_bh_timer -= delta * endless_boost
 		if _bh_timer <= 0.0:
 			_spawn_black_hole()
 			_bh_timer = black_hole_interval * randf_range(0.85, 1.2)
-	
-	_run_time += delta
-	# Smoothly ramps from 1.0x up to 3.0x chaos over the run
-	var difficulty_mult: float = clamp(1.0 + _run_time * ramp_rate, 1.0, 3.0)
 
+	# 4. Asteroids & Death Lasers (scale linearly with difficulty_mult)
 	_asteroid_timer -= delta * difficulty_mult
 	if _asteroid_timer <= 0.0:
 		_spawn_asteroid()
